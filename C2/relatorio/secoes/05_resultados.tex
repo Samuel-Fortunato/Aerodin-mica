@@ -1,0 +1,70 @@
+\section*{Resultados}
+
+Nesta secção serão apresentados os resultados obtidos. Salvo indicação em contrário, os cálculos
+devem realizar-se nas condições de voo de referência (velocidade e altitude de cruzeiro) e com os
+ailerons sem deflexão. Estes resultados devem conter (pelo menos) as seguintes subsecções:
+
+\subsection*{Curvas aerodinâmicas da asa}
+
+\begin{itemize}
+  \item Para ângulos de ataque entre $-10^\circ$ e $20^\circ$, com incrementos de $1^\circ$, devem obter-se e representar-se: $C_{L}(\alpha)$, $C_{M,c/4}(\alpha)$, $C_{D}(\alpha)$
+    (separando as contribuições do perfil, $C_{D_0}$, e induzida, $C_{D_i}$), a polar
+    $C_{L}(C_{D})$ e a eficiência aerodinâmica $E=L/D$ em função de $\alpha$.
+  \item Nas figuras de $C_{L}$ e $C_{M,c/4}$ devem sobrepor-se as curvas 2D do perfil da raiz da
+    asa, de forma a evidenciar os efeitos 3D da asa.
+  \item Devem identificar-se e comparar-se com os do perfil 2D da raiz da asa: o declive da curva de
+    sustentação, $C_{L\alpha}$, e o ângulo de sustentação nula da asa; o $C_{L,max}$ e o ângulo a
+    que ocorre; e a eficiência máxima, $E_{max}$, com o $C_{L}$ e o $\alpha$ correspondentes.
+  \item Para $\alpha=0^\circ$, $5^\circ$, $10^\circ$ e para um ângulo próximo da perda,
+    devem representar-se ao longo da envergadura a distribuição de sustentação $c_{l}(y)$ (ou
+    $\Gamma (y)$) e o ângulo de ataque induzido $\alpha_{i}(y)$. Deve indicar-se em que secção da
+    asa se inicia a perda e explicar-se porquê.
+\end{itemize}
+\subsection*{Distribuição de pressões sobre a asa}
+
+\begin{itemize}
+  \item Para $\alpha=5^\circ$, e com o ângulo efetivo $\alpha_{eff}(y)$ obtido com a solução
+    convergida, deve calcular-se a distribuição do coeficiente de pressão $C_{p}(x)$ em, pelo menos,
+    três secções da asa (raiz, meia semienvergadura e cerca de 90 \% da semienvergadura), utilizando
+    o método dos painéis desenvolvido no C1.
+  \item Deve apresentar-se um mapa de contornos de $C_{p}$ sobre a forma em planta, no extradorso e
+    no intradorso, construído a partir de todas as secções calculadas.
+\end{itemize}
+\subsection*{Influência do alongamento na eficiência aerodinâmica}
+
+\begin{itemize}
+  \item Mantendo constantes a superfície alar $S$, o estreitamento $\lambda$ e os perfis, deve
+    variar-se o alongamento da asa numa gama que inclua o valor real (por exemplo, $\Lambda=4$,
+    $6$, $8$, $\Lambda_{real}$, $12$, $16$ e $20$).
+  \item Para cada alongamento, devem obter-se a polar $C_{L}(C_{D})$ e a curva $E(\alpha)$. Deve
+    representar-se $E_{max}$ em função de $\Lambda$.
+\end{itemize}
+\subsection*{Deflexão assimétrica dos ailerons}
+
+\begin{itemize}
+  \item Para $\alpha=5^\circ$, deve analisar-se a deflexão assimétrica dos ailerons: o aileron
+    da semiasa direita deflecte-se $+\delta_{a}$ (bordo de fuga para baixo) e o da semiasa esquerda
+    $-\delta_{a}$ (bordo de fuga para cima), para $\delta_{a}=0^\circ$, $2^\circ$ e
+    $5^\circ$.
+  \item Devem representar-se, ao longo de toda a envergadura e para os três casos, $c_{l}(y)$ e a
+    resistência por unidade de envergadura, $d(y)$. Deve explicar-se como a deflexão dos ailerons
+    altera a sustentação em toda a envergadura, e não apenas nas secções com aileron, e comentar-se
+    a variação de $C_{L}$.
+  \item Devem calcular-se, para cada caso: $C_{L}$, $C_{D}$ (com a contribuição $C_{D_i}$) e o
+    coeficiente de momento de balanço, $C_{l}$ (ver Figura~\ref{fig:balanco}):
+\end{itemize}
+\[
+  C_{l}=-\frac{1}{q_{\infty}Sb}\int_{-b/2}^{b/2} l(y)\,y\,\mathrm{d}y
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=17cm]{imagens/fig_c2_2.png}
+\caption{Momento de balanço gerado pela deflexão assimétrica dos ailerons (exemplo).}
+\label{fig:balanco}
+\end{figure}
+
+A Figura~\ref{fig:balanco} mostra, em vista de trás, como a deflexão assimétrica dos ailerons torna
+a distribuição de sustentação assimétrica: cada elemento $l(y)\,\mathrm{d}y$, com braço $y$ em relação ao
+plano de simetria, contribui para o momento em torno do eixo $x$. Com $+\delta_{a}$ à direita, a
+semiasa direita sustenta mais e sobe, e o avião rola para a esquerda ($C_{l}<0$).

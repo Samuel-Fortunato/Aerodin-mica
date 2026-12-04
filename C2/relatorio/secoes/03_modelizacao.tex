@@ -1,0 +1,62 @@
+\section*{Modelização da asa}
+
+Nesta secção deve definir-se de forma completa o problema a resolver, isto é, todos os dados de
+entrada necessários para aplicar o método.
+
+\subsection*{Geometria da asa}
+
+\begin{itemize}
+  \item Deve apresentar-se uma tabela com os parâmetros geométricos da asa (ver
+    Tabela~\ref{tab:geometria}), indicando as fontes utilizadas.
+  \item Deve incluir-se uma figura da forma em planta da asa, onde se identifiquem a linha a 1/4 da
+    corda, a distribuição de corda $c(y)$ e a posição em envergadura e em corda dos ailerons.
+  \item Deve indicar-se que perfil (ou perfis) compõem a asa ao longo da envergadura e se existe
+    torção geométrica, $\varepsilon_{t}(y)$. Caso a asa tenha diferentes perfis, deve explicar-se
+    como se obtêm as características aerodinâmicas das secções intermédias (por exemplo,
+    interpolação linear em $y$).
+\end{itemize}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{17cm}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|p{2.1cm}|X|}
+\hline
+\rowcolor{black!9} \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Fonte / hipótese} \\ \hline
+Envergadura & $b$ &  &  \\ \hline
+Superfície alar & $S$ &  &  \\ \hline
+Corda na raiz / na ponta & $c_{r}$ / $c_{t}$ &  &  \\ \hline
+Estreitamento & $\lambda=c_{t}/c_{r}$ &  &  \\ \hline
+Alongamento & $\Lambda=b^{2}/S$ &  &  \\ \hline
+Corda média & $\bar{c}=S/b$ &  &  \\ \hline
+Torção geométrica (raiz-ponta) & $\varepsilon_{t}$ &  &  \\ \hline
+Perfil na raiz / na ponta & — &  &  \\ \hline
+Aileron: posição em envergadura & $y_{a,i}$ – $y_{a,e}$ &  &  \\ \hline
+Aileron: corda relativa & $c_{a}/c$ &  &  \\ \hline
+\end{tabularx}
+\caption{Parâmetros geométricos da asa (a preencher pelos estudantes).}
+\label{tab:geometria}
+\end{table}
+
+\subsection*{Modelização dos ailerons}
+
+\begin{itemize}
+  \item Deve explicar-se como se obtêm as características aerodinâmicas das secções com o aileron
+    deflectido, para $\delta=-5^\circ$, $-2^\circ$, $0^\circ$, $2^\circ$ e
+    $5^\circ$ (convenção: $\delta >0$ com o bordo de fuga para baixo). Como os ailerons se
+    deflectem em sentidos opostos, são necessárias as curvas para deflexões positivas e negativas.
+    Podem utilizar-se, por exemplo, a teoria dos perfis delgados aplicada à linha média deflectida a
+    partir da charneira, ou o método dos painéis com a geometria deflectida, reutilizando os códigos
+    desenvolvidos no C1.
+  \item Deve apresentar-se uma figura com as curvas $c_{l}(\alpha)$ do perfil para os cinco ângulos
+    de deflexão, $\delta$.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=17cm]{imagens/fig_c2_1.png}
+\caption{Definição geométrica dos ailerons e convenção de deflexão (exemplo).}
+\label{fig:ailerons}
+\end{figure}
+
+A Figura~\ref{fig:ailerons} mostra, para uma asa de exemplo, os parâmetros que definem os ailerons:
+a sua posição em envergadura, entre $y_{a,i}$ e $y_{a,e}$, a corda relativa $c_{a}/c$ (medida a
+partir da charneira até ao bordo de fuga) e a deflexão assimétrica: $+\delta_{a}$ no aileron
+direito (bordo de fuga para baixo) e $-\delta_{a}$ no esquerdo (bordo de fuga para cima).
