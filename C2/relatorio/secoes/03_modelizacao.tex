@@ -5,39 +5,50 @@ entrada necessários para aplicar o método.
 
 \subsection*{Geometria da asa}
 
-\begin{itemize}
-  \item Deve apresentar-se uma tabela com os parâmetros geométricos da asa (ver
-    Tabela~\ref{tab:geometria}), indicando as fontes utilizadas.
-  \item Deve incluir-se uma figura da forma em planta da asa, onde se identifiquem a linha a 1/4 da
-    corda, a distribuição de corda $c(y)$ e a posição em envergadura e em corda dos ailerons.
-  \item Deve indicar-se que perfil (ou perfis) compõem a asa ao longo da envergadura e se existe
-    torção geométrica, $\varepsilon_{t}(y)$. Caso a asa tenha diferentes perfis, deve explicar-se
-    como se obtêm as características aerodinâmicas das secções intermédias (por exemplo,
-    interpolação linear em $y$).
-\end{itemize}
+A Tabela~\ref{tab:geometria} reúne os parâmetros geométricos da asa do Cirrus SR22 utilizados como
+dados de entrada do método. A envergadura e a superfície alar são as do certificado de
+tipo~\cite{easa_tcds}; o alongamento e a corda média obtêm-se a partir delas pelas
+definições $\Lambda=b^{2}/S$ e $\bar{c}=S/b$. As cordas na raiz e na ponta, a posição dos ailerons e a
+sua corda relativa foram medidas sobre as três vistas da aeronave~\cite{blueprint_sr22}, escaladas
+pela envergadura. \tbd{confirmar/ajustar quando o Lucka fechar a geometria; indicar se se
+ajustaram $c_r$ e $c_t$ para respeitar $S$ do TCDS}
+
+Note-se que a corda média $\bar{c}=S/b$ não coincide com a corda média aerodinâmica,
+$\mathrm{MAC}=\frac{2}{S}\int_{0}^{b/2}c^{2}\,dy=\SI{1.21}{m}$~\cite{poh_sr22}: numa asa afilada a
+MAC é sempre superior a $S/b$, por dar mais peso às cordas maiores. Neste trabalho usa-se $\bar{c}=S/b$
+como comprimento de referência do coeficiente de momento.
+
 \begin{table}[H]
-\centering
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{17cm}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|p{2.1cm}|X|}
-\hline
-\rowcolor{black!9} \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Fonte / hipótese} \\ \hline
-Envergadura & $b$ &  &  \\ \hline
-Superfície alar & $S$ &  &  \\ \hline
-Corda na raiz / na ponta & $c_{r}$ / $c_{t}$ &  &  \\ \hline
-Estreitamento & $\lambda=c_{t}/c_{r}$ &  &  \\ \hline
-Alongamento & $\Lambda=b^{2}/S$ &  &  \\ \hline
-Corda média & $\bar{c}=S/b$ &  &  \\ \hline
-Torção geométrica (raiz-ponta) & $\varepsilon_{t}$ &  &  \\ \hline
-Perfil na raiz / na ponta & — &  &  \\ \hline
-Aileron: posição em envergadura & $y_{a,i}$ – $y_{a,e}$ &  &  \\ \hline
-Aileron: corda relativa & $c_{a}/c$ &  &  \\ \hline
-\end{tabularx}
-\caption{Parâmetros geométricos da asa (a preencher pelos estudantes).}
-\label{tab:geometria}
+  \centering
+  \caption{Parâmetros geométricos da asa do Cirrus SR22.}
+  \label{tab:asa_sr22}
+  \begin{tabular}{llcl}
+    \toprule
+    Parâmetro & Definição & Valor & Fonte \\
+    \midrule
+    Envergadura           & $b$                                   & \SI{11.67}{m}   & \cite{easa_tcds} \\
+    Superfície alar       & $S$                                   & \SI{13.46}{m^2} & \cite{easa_tcds} \\
+    Corda na raiz         & $c_r = c(y=0)$                        & \tbd{--}        & \cite{blueprint_sr22} \\
+    Corda na ponta        & $c_t = c(y=\pm b/2)$                  & \tbd{--}        & \cite{blueprint_sr22} \\
+    Corda média           & $\bar{c} = S/b$                       & \SI{1.153}{m}   & Calculado \\
+    Corda média aerodinâmica & $\frac{2}{S}\int_0^{b/2} c^2\,dy$  & \SI{1.21}{m}    & \cite{poh_sr22} \\
+    Estreitamento         & $\lambda = c_t/c_r$                   & \tbd{--}        & Calculado \\
+    Alongamento           & $\Lambda = b^2/S$                     & \num{10.12}     & Calculado \\
+    Ângulo de flecha ($c/4$) & $\varphi$                          & \tbd{--}        & \cite{blueprint_sr22} \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
-\subsection*{Modelização dos ailerons}
+\begin{figure}[H]
+\centering
+\placeholder{6cm}{Forma em planta (gerada pelo código): linha a $c/4$, distribuição $c(y)$ e posição dos ailerons}
+\caption{Forma em planta da asa do Cirrus SR22 utilizada no cálculo.}
+\label{fig:planta}
+\end{figure}
 
+A asa é constituída pelo mesmo perfil em toda a envergadura, pelo que as curvas aerodinâmicas 2D
+são iguais em todas as secções (exceto nas secções com aileron deflectido). \tbd{Se a torção for
+diferente de zero, indicar a lei $\varepsilon_t(y)$ adotada (p.\ ex.\ linear em $|y|$).}
 \begin{itemize}
   \item Deve explicar-se como se obtêm as características aerodinâmicas das secções com o aileron
     deflectido, para $\delta=-5^\circ$, $-2^\circ$, $0^\circ$, $2^\circ$ e
