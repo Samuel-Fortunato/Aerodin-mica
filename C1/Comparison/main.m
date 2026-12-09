@@ -322,7 +322,7 @@ print(figError, fullfile(figDir, 'panel_convergence_error.pdf'), ...
 
 %% 10. Painelizacao
 
-filename = fullfile(rootDir, 'airfoil-points.txt');
+filename = fullfile(rootDir, '..', 'airfoil-points.txt');
 
 [xs, zs, xe, ze, xc, zc] = ...
     panelizationRoncz(filename, N_final, false);

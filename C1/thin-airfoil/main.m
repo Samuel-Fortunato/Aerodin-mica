@@ -5,7 +5,7 @@ clc;
 %% 0. Configuracao
 
 scriptDir = fileparts(mfilename('fullpath'));
-filename = fullfile(scriptDir, '..', 'airfoil-points.txt');
+filename = fullfile(scriptDir, '..', '..', 'airfoil-points.txt');
 outputFile = fullfile(scriptDir, 'results.csv');
 figDir = fullfile(scriptDir, 'figures');
 showLiftCurve = false; % Grafico individual opcional, para diagnostico.
