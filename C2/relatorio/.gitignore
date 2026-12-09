@@ -1,0 +1,2 @@
+# As regras de OpenFOAM da raiz ignoram nomes iniciados por números.
+!secoes/*.tex

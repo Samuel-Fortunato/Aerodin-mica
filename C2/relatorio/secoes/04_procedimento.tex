@@ -1,0 +1,28 @@
+\section*{Procedimento}
+
+Nesta secção deve apresentar-se o método implementado para o cálculo da asa: a teoria da linha
+sustentadora de Prandtl na sua versão não linear, resolvida de forma iterativa.
+
+\subsection*{Implementação do método}
+
+\begin{itemize}
+  \item Deve incluir-se um diagrama de blocos do algoritmo, que identifique claramente as entradas
+    (\emph{inputs}) e saídas (\emph{outputs}) de cada etapa: discretização da envergadura,
+    distribuição inicial de circulação, cálculo do ângulo de ataque induzido, cálculo do ângulo
+    efetivo, cálculo das curvas dos perfis, nova circulação, critério de paragem. As etapas do
+    diagrama devem servir de estrutura para a explicação do método nesta secção, e podem incluir-se
+    as equações que se considerem relevantes.
+  \item O código deve resolver \textbf{a asa completa}, entre $y=-b/2$ e $y=b/2$, sem impor
+    simetria, de forma a poder analisar a deflexão assimétrica dos ailerons. Deve permitir que a
+    corda, o ângulo geométrico e as curvas aerodinâmicas variem de secção para secção.
+  \item Devem indicar-se os parâmetros numéricos utilizados: número de fatias $N$, distribuição dos
+    pontos de controlo, tolerância e número máximo de iterações. Deve explicar-se como se deteta a
+    não convergência e como se interpreta fisicamente.
+\end{itemize}
+\subsection*{Verificação do código}
+
+\begin{itemize}
+  \item \textbf{Estudo de convergência}: para $\alpha=5^\circ$, deve mostrar-se a variação de
+    $C_{L}$ e de $C_{D_i}$ em função do número de fatias $N$ e justificar-se o valor de $N$
+    escolhido.
+\end{itemize}
