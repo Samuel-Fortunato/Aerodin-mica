@@ -1,0 +1,52 @@
+name: Publish C2 report preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'C2/**'
+      - '.github/workflows/c2-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: c2-report-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compile report
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          working_directory: C2/relatorio
+          root_file: main.tex
+          latexmk_use_lualatex: true
+
+      - name: Publish PDF and advance preview tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          pdf=C2/relatorio/main.pdf
+          test -s "$pdf"
+          published=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/c2-preview" --jq '.object.sha')
+          if [[ "$published" != "$GITHUB_SHA" ]] && git merge-base --is-ancestor "$GITHUB_SHA" "$published"; then
+            echo 'A newer revision has already been published; skipping.'
+            exit 0
+          fi
+          gh release upload c2-preview "$pdf" --clobber
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/c2-preview" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+          gh release edit c2-preview --notes "Relatório de trabalho compilado automaticamente a partir do commit $GITHUB_SHA."
