@@ -398,3 +398,7 @@ TSWLatexianTemp*
 #*Notes.bib
 
 build/
+
+# Compiled report PDFs (published separately as GitHub release assets).
+/C1/relatorio/main.pdf
+/C2/relatorio/main.pdf
