@@ -31,7 +31,7 @@ caTE = caLE + wing.c(ya);
 caH  = caTE - caC.*wing.c(ya);          % charneira
 
 % ---- figura -----------------------------------------------------------------
-fig = figure('Units', 'centimeters', 'Position', [2 2 17 8.5], 'Color', 'w');
+fig = figure('Units', 'centimeters', 'Position', [2 2 17 8.5], 'Color', 'w', 'Visible', 'off');
 try, theme(fig, 'light'); catch, end              % MATLAB >= R2025a usa tema escuro
 ax = axes(fig); hold(ax, 'on'); box(ax, 'on');
 cAil = [0.85 0.33 0.10];
@@ -50,20 +50,20 @@ plot(ax, [0 0], [xLE(1) xTE(1)] + [-0.15 0.15], 'k-.', 'LineWidth', 0.6);   % pl
 axis(ax, 'equal');
 set(ax, 'YDir', 'reverse', 'FontSize', 9);
 xlabel(ax, 'y [m]'); ylabel(ax, 'x [m]');
-xlim(ax, b/2*[-1.06 1.30]);
-ylim(ax, [min(xLE) - 0.75, max(xTE) + 0.65]);
+xlim(ax, b/2*[-1.06 1.36]);
+ylim(ax, [min(xLE) - 0.85, max(xTE) + 1.0]);
 
 % ---- cotas --------------------------------------------------------------------
 cr = wing.c(0); ct = wing.c(b/2);
-xTop = min(xLE) - 0.45;                              % linha de cota da envergadura
+xTop = min(xLE) - 0.35;                              % linha de cota da envergadura
 cota(ax, [-b/2 b/2], [xTop xTop], sprintf('b = %.2f m', b), 'above');
 % c_r (na raiz) e c_t (na ponta direita)
 cota(ax, [0.25 0.25], [xLE(201) xTE(201)], sprintf('c_r = %.3f m', cr), 'right');
 cota(ax, [b/2 + 0.2, b/2 + 0.2], [xLE(end) xTE(end)], sprintf('c_t = %.3f m', ct), 'right');
 % y_a,i e y_a,e (semiasa direita, medidos a partir do plano de simetria)
-xA1 = max(xTE) + 0.12; xA2 = max(xTE) + 0.38;
-cota(ax, [0 a.yai], [xA1 xA1], sprintf('y_{a,i} = %.2f m', a.yai), 'below');
-cota(ax, [0 a.yae], [xA2 xA2], sprintf('y_{a,e} = %.2f m', a.yae), 'below');
+xA1 = max(xTE) + 0.45; xA2 = max(xTE) + 0.9;
+cota(ax, [0 a.yai], [xA1 xA1], sprintf('y_{a,i} = %.2f m', a.yai), 'above');
+cota(ax, [0 a.yae], [xA2 xA2], sprintf('y_{a,e} = %.2f m', a.yae), 'above');
 for yy = [a.yai a.yae]
     plot(ax, [yy yy], [wing.xc4(yy) + 0.75*wing.c(yy), xA2], ':', 'Color', [0.4 0.4 0.4]);
 end
@@ -76,7 +76,9 @@ legend(ax, [hLE hTE hC4 hA], {'bordo de ataque', 'bordo de fuga', 'linha a c/4',
 figDir = fullfile(root, 'figures');
 if ~exist(figDir, 'dir'), mkdir(figDir); end
 exportgraphics(fig, fullfile(figDir, 'planta.pdf'), 'ContentType', 'vector');
-exportgraphics(fig, fullfile(figDir, 'planta.png'), 'Resolution', 300);
+% PNG com print: o exportgraphics em modo batch (sem ecrã) dá tamanhos errados
+set(fig, 'PaperPositionMode', 'auto');
+print(fig, fullfile(figDir, 'planta.png'), '-dpng', '-r300');
 fprintf('Forma em planta: b = %.2f m, S = %.3f m^2, c_r = %.3f m, c_t = %.3f m, MAC = %.3f m\n', ...
     b, wing.S, cr, ct, wing.MAC);
 
@@ -86,7 +88,7 @@ plot(ax, yy, xx, 'k-', 'LineWidth', 0.6, 'HandleVisibility', 'off');
 plot(ax, yy, xx, 'k.', 'MarkerSize', 7, 'HandleVisibility', 'off');
 ym = mean(yy); xm = mean(xx);
 switch where
-    case 'above', text(ax, ym, xm - 0.05, txt, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 8);
+    case 'above', text(ax, ym, xm - 0.02, txt, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 8);
     case 'below', text(ax, ym, xm + 0.03, txt, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontSize', 8);
     case 'right', text(ax, yy(1) + 0.08, xm, txt, 'HorizontalAlignment', 'left', 'VerticalAlignment', 'middle', 'FontSize', 8);
 end
