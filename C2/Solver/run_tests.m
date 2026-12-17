@@ -7,7 +7,7 @@ root = fileparts(mfilename('fullpath'));
 addpath(genpath(root));
 
 tests = {'test_slides_C212', 'test_elliptic', 'test_glauert', ...
-         'test_symmetry', 'test_antisymmetric'};
+         'test_symmetry', 'test_antisymmetric', 'test_airfoilTable_delta'};
 nFail = 0;
 for i = 1:numel(tests)
     try

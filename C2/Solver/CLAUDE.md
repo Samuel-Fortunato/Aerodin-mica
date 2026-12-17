@@ -14,19 +14,24 @@ os números das equações estão nos comentários do código.
   `studies/study_convergence_N.m`, `studies/study_spanwise.m`
 
 Correr `run_tests` depois de QUALQUER alteração em `src/`, `airfoils/` ou
-`geometry/`. Os 5 testes têm de passar.
+`geometry/`. Os 6 testes têm de passar.
 
 ## Estrutura
 
 - `config_C2.m` — único sítio com geometria, perfis, condições de voo, N.
-- `geometry/` — `wingSR22` (provisório), `wingTrapezoid`, `aileronDelta`.
+- `geometry/` — `wingSR22` (geometria do CAD), `wingPiecewise`, `wingTrapezoid`,
+  `aileronDelta`.
 - `airfoils/` — interface comum `[cl,cd,cm] = af.eval(alpha, delta)`;
-  `airfoilTable` (curvas reais), `airfoilLinear` (testes),
-  `airfoilProvisionalC1` (provisório, NÃO usar em resultados finais).
+  `airfoilCFD` (curvas 2D do CFD do C2, `C2/cfd/summary.csv`, cm convertido
+  para c/4 — é o perfil usado nos resultados), `airfoilTable` (tabelas),
+  `airfoilLinear` (testes), `airfoilProvisionalC1` (antigo, só para testes).
+- Condições de voo: V = 95 m/s, rho = 0,957 kg/m^3 (ISA 2500 m, a mesma
+  viscosidade cinemática do CFD).
 - `src/` — `discretize`, `inducedAngle` (5.38–5.42), `fdDeriv`,
   `solveLLT` (passos 1–6, 5.36–5.47), `wingCoefficients` (5.48–5.50),
   `sweepAlpha`, `recommendedD`.
-- `tests/` — C-212 dos slides, asa elíptica, Glauert, simetria, antissimetria.
+- `tests/` — C-212 dos slides, asa elíptica, Glauert, simetria, antissimetria,
+  interpolação em delta das tabelas dos ailerons.
 
 ## Convenções (não mudar sem perguntar)
 

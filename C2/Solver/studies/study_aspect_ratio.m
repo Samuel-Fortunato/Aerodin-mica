@@ -4,7 +4,7 @@ clear;
 close all;
 
 %% 1. Configuração inicial 
-root = fileparts(fileparts(mfilename('fulpath')));
+root = fileparts(fileparts(mfilename('fullpath')));
 addpath(genpath(root));
 
 cfg = config_C2();
