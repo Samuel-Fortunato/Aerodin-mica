@@ -1,0 +1,4 @@
+deltaA_deg,D,Iterations,Residual,Converged,Status
+0,0.1,140,8.89088952689034e-09,1,converged
+2,0.1,140,9.22301798362855e-09,1,converged
+5,0.1,140,9.82902286558626e-09,1,converged

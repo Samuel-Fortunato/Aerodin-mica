@@ -1,0 +1,9 @@
+parametro,descricao,unidade,asa,perfil_2D
+CLa_rad,"C_Lalpha [1/rad]",1/rad,5.07422719489146,6.13706078138704
+CLa_deg,"C_Lalpha [1/grau]",1/grau,0.0885619715450919,0.10711191703022
+aL0,"alpha_L0 [graus]",grau,-0.540378908745567,-0.542467124606946
+CLmax,"C_L,max",-,1.33227488079181,1.36074103030303
+aCLmax,"alpha(C_L,max) [graus]",grau,17.5,15
+Emax,"E_max",-,19.8337911016733,30.0028561647538
+CLEmax,"C_L(E_max)",-,0.432171455632331,0.652124294826165
+aEmax,"alpha(E_max) [graus]",grau,4.25,5.5
