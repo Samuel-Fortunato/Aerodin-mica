@@ -16,9 +16,10 @@ function af = airfoilCFD(csvFile, ref)
 %   cm_c4  = Cm - (xiRef - x_c4/c) cl + (zetaRef - z_c4/c) cd
 %
 % Por defeito: CofR e centro de rotação no bordo de ataque (ref todos 0).
-% Hipótese a CONFIRMAR com quem correu o CFD. Indício a favor: com ela,
-% cm_c4 fica quase constante na zona linear (+0,016 a -0,012 entre -5 e
-% 13 graus), como deve ser no centro aerodinâmico.
+% Confirmado pelo grupo (17/12/2026): CofR e centro de rotação na origem da
+% malha, onde está o bordo de ataque do perfil (main_x = main_y = 0 no
+% summary.csv). Verificação: cm_c4 fica quase constante na zona linear
+% (+0,016 a -0,015 entre -5 e 13 graus), como deve ser no centro aerodinâmico.
 %
 % ref: struct com xiRef, zetaRef (CofR) e xiR, zetaR (centro de rotação).
 %

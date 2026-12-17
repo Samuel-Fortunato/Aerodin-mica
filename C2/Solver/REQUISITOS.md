@@ -16,7 +16,7 @@ Estado: ✅ gerado e no relatório · 🟡 gerado, mas ainda não está no relat
 
 | Requisito | Ficheiro | Estado |
 |---|---|---|
-| Tabela de parâmetros geométricos com fontes | `geometry/wingSR22.m` → Tabela `tab:asa_sr22` | ✅ valores preenchidos; ❌ falta confirmar a origem da posição dos ailerons e atualizar o parágrafo das fontes |
+| Tabela de parâmetros geométricos com fontes | `geometry/wingSR22.m` → Tabela `tab:asa_sr22` | ✅ valores preenchidos (ailerons medidos no CAD, onde são corpos separados); ❌ atualizar o parágrafo das fontes |
 | Forma em planta com c/4, c(y) e ailerons | `figures/planta.pdf` (`study_planform.m`) | ✅ |
 | Perfis e torção ao longo da envergadura | `wingSR22.m` (torção 0, mesmo perfil) | ✅ torção na tabela; ❌ texto sobre o perfil |
 | Curvas 2D do perfil (CFD) | `airfoils/airfoilCFD.m`, `C2/cfd/summary.csv` | 🟡 aparecem sobrepostas em `curvas_asa_*.pdf`; ❌ falta dizer de onde vêm e a hipótese do CofR |
@@ -63,13 +63,13 @@ Estado: ✅ gerado e no relatório · 🟡 gerado, mas ainda não está no relat
 
 ## Por decidir ou confirmar
 
-- **CofR do CFD.** O `airfoilCFD` assume que o CofR e o centro de rotação do perfil
-  estão no bordo de ataque. O indício a favor é que o cm_c4 fica quase constante na zona linear.
-  O Gonçalo tem de confirmar. Se estiver errado, muda só o `ref` em `airfoilCFD` (ver
-  `C2/cfd/momentos_c4.md`).
-- **Altitude de cruzeiro.** O valor de 2500 m foi deduzido do ν do CFD, que corresponde à ISA a
-  2500 m. Falta uma fonte para a altitude de cruzeiro.
+- ~~CofR do CFD~~ ✅ confirmado (17/12/2026): CofR e centro de rotação na origem da malha, que é
+  o bordo de ataque. É a hipótese por defeito do `airfoilCFD`.
+- **Altitude de cruzeiro.** O relatório do C1 só dá V = 340 km/h (94 m/s) e não indica altitude
+  nem densidade. Os CFD do C1 e do C2 usam V = 95 m/s e ν = 1,789e-5 m²/s, o que corresponde à ISA
+  a 2500 m. Falta decidir se 2500 m entra no relatório como hipótese e acertar 94 ou 95 m/s.
 - **Pontos do CFD não convergidos.** A −10, −9, −8, 19 e 20° o CFD chegou às 6000 iterações e está
   marcado `ok` no `summary.csv`. Entram nas curvas 2D. Nenhum dos parâmetros 2D da tabela depende
   deles.
-- **Posição dos ailerons.** Falta confirmar a origem de y_a,i, y_a,e e c_a/c.
+- **Posição dos ailerons.** y_a,i, y_a,e e c_a/c foram medidos no modelo CAD (`wingSR22.m`). Não se
+  sabe de onde vieram as cotas usadas para modelar os ailerons no CAD.
