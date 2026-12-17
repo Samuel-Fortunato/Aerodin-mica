@@ -3,16 +3,25 @@
 % Só o tikzpicture: usado no relatório (secoes/04_procedimento.tex) e nos
 % slides (apresentacao/main.tex). Estilos etapa, io, seta, setaio e titulo
 % definidos em config/preambulo.tex.
-\begin{tikzpicture}[node distance=0.42cm]
+%
+% Modo compacto (slides): definir \DiagramaCompacto antes do \input. Mostra só
+% a coluna das etapas, uma linha cada, com o ciclo e a saída sem convergência.
+\providecommand{\diagtxt}[2]{\ifdefined\DiagramaCompacto#2\else#1\fi}
+\ifdefined\DiagramaCompacto
+  \def\diagsep{0.17cm}\def\diaggap{0.42cm}
+\else
+  \def\diagsep{0.42cm}\def\diaggap{2.1cm}
+\fi
+\begin{tikzpicture}[node distance=\diagsep]
   % ---- etapas ----------------------------------------------------------------
-  \node[etapa] (e0) {\textbf{0.} Discretização da envergadura};
-  \node[etapa, below=of e0] (e1) {\textbf{1.} Circulação inicial elíptica\\(5.36)--(5.37)};
-  \node[etapa, below=of e1] (e2) {\textbf{2.} Ângulo de ataque induzido\\(5.38)--(5.42)};
-  \node[etapa, below=of e2] (e3) {\textbf{3.} Ângulo de ataque efetivo\\(5.33)};
-  \node[etapa, below=of e3] (e4) {\textbf{4.} Curvas 2D dos perfis\\(5.43)};
-  \node[etapa, below=of e4] (e5) {\textbf{5.} Nova circulação\\(5.45)};
-  \node[etapa, below=of e5] (e6) {\textbf{6.} Critério de paragem: $e < \mathrm{tol}$?\\(5.46)--(5.47)};
-  \node[etapa, below=2.1cm of e6] (e7) {\textbf{7.} Pós-processamento\\(5.48)--(5.50)};
+  \node[etapa] (e0) {\diagtxt{\textbf{0.} Discretização da envergadura}{\textbf{0.} Discretização: $N$ fatias, $y_n$, $\theta_n$}};
+  \node[etapa, below=of e0] (e1) {\diagtxt{\textbf{1.} Circulação inicial elíptica\\(5.36)--(5.37)}{\textbf{1.} $\Gamma$ inicial elíptica (5.36)--(5.37)}};
+  \node[etapa, below=of e1] (e2) {\diagtxt{\textbf{2.} Ângulo de ataque induzido\\(5.38)--(5.42)}{\textbf{2.} $\alpha_i$ induzido (5.38)--(5.42)}};
+  \node[etapa, below=of e2] (e3) {\diagtxt{\textbf{3.} Ângulo de ataque efetivo\\(5.33)}{\textbf{3.} $\alpha_{eff} = \alpha + \varepsilon - \alpha_i$ (5.33)}};
+  \node[etapa, below=of e3] (e4) {\diagtxt{\textbf{4.} Curvas 2D dos perfis\\(5.43)}{\textbf{4.} $c_l, c_d, c_m(\alpha_{eff}, \delta)$ do CFD (5.43)}};
+  \node[etapa, below=of e4] (e5) {\diagtxt{\textbf{5.} Nova circulação\\(5.45)}{\textbf{5.} $\Gamma_{calc} = \tfrac12 V_\infty c\, c_l$ (5.45)}};
+  \node[etapa, below=of e5] (e6) {\diagtxt{\textbf{6.} Critério de paragem: $e < \mathrm{tol}$?\\(5.46)--(5.47)}{\textbf{6.} $e < \mathrm{tol}$? (5.46)--(5.47)}};
+  \node[etapa, below=\diaggap of e6] (e7) {\diagtxt{\textbf{7.} Pós-processamento\\(5.48)--(5.50)}{\textbf{7.} $C_L$, $C_D$, $C_M$, $C_l$, $E$ (5.48)--(5.50)}};
   \foreach \a/\b in {e0/e1,e1/e2,e2/e3,e3/e4,e4/e5,e5/e6}
     \draw[seta] (\a) -- (\b);
   \draw[seta] (e6) -- node[left, font=\footnotesize] {sim} (e7);
@@ -20,47 +29,55 @@
   \draw[seta] ([yshift=-0.22cm]e6.west) -- ++(-0.55,0) node[below right=-1pt and 0pt, font=\footnotesize] {não}
     |- ([yshift=-0.22cm]e2.west);
 
+  \ifdefined\DiagramaCompacto
+  % ---- modo compacto: só a saída sem convergência --------------------------------
+  \node[draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
+        align=flush left, text width=2.6cm, font=\small, right=0.35cm of e6] (nc) {Sem convergência:
+    estagnação ou $\alpha_{eff}$ fora da tabela};
+  \draw[setaio, dashed, red!60!black] (e6) -- (nc);
+  \else
   % ---- entradas -----------------------------------------------------------------
-  \node[io, left=1.0cm of e0, align=flush right] (i0) {Geometria: $b$, $c(y)$, $\varepsilon(y)$, $\delta(y)$;
-    $N = 80$ fatias uniformes};
-  \node[io, left=1.0cm of e1, align=flush right] (i1) {$\alpha$, $V_\infty$, $c_r$;
-    $c_l(\alpha + \varepsilon_{raiz})$ do perfil da raiz};
-  \node[io, left=1.0cm of e2, align=flush right] (i2) {$\Gamma_n$, $\theta_n$, $b$, $V_\infty$;
-    $\Gamma = 0$ nas pontas};
-  \node[io, left=1.0cm of e3, align=flush right] (i3) {$\alpha$, $\varepsilon_n$, $\alpha_{i,n}$};
-  \node[io, left=1.0cm of e4, align=flush right] (i4) {$\alpha_{eff,n}$, $\delta_n$; tabelas do CFD
-    (interpolação pchip)};
-  \node[io, left=1.0cm of e5, align=flush right] (i5) {$V_\infty$, $c_n$, $c_{l,n}$};
-  \node[io, left=1.0cm of e6, align=flush right] (i6) {$\Gamma$, $\Gamma_{calc}$;
-    $\mathrm{tol} = 10^{-8}$, $D = 0{,}1$, máximo de $5\times10^{4}$ iterações};
-  \node[io, left=1.0cm of e7, align=flush right] (i7) {$\Gamma_n$, $\alpha_{i,n}$, $c_{d,n}$, $c_{m,n}$;
-    $\rho_\infty$, $V_\infty$, $S$, $b$, $\bar c$};
-
-  % ---- saídas -------------------------------------------------------------------
-  \node[io, right=0.5cm of e0] (o0) {$y_n$, $\theta_n = \arccos(2y_n/b)$, $\Delta y$, $c_n$, $\varepsilon_n$, $\delta_n$};
-  \node[io, right=0.5cm of e1] (o1) {$\Gamma(y) = \Gamma_0\sqrt{1-(2y/b)^2}$, com
-    $\Gamma_0 = \tfrac12 V_\infty c_r c_l$};
-  \node[io, right=0.5cm of e2] (o2) {$\alpha_{i,n}$ (integral de Glauert com L'Hôpital,
-    diferenças finitas e regra dos trapézios)};
-  \node[io, right=0.5cm of e3] (o3) {$\alpha_{eff,n} = \alpha + \varepsilon_n - \alpha_{i,n}$};
-  \node[io, right=0.5cm of e4] (o4) {$c_{l,n}$, $c_{d,n}$, $c_{m,n}$; NaN fora da tabela};
-  \node[io, right=0.5cm of e5] (o5) {$\Gamma_{calc,n} = \tfrac12 V_\infty c_n c_{l,n}$};
-  \node[io, right=0.5cm of e6] (o6) {$e = \max|\Gamma_{calc}-\Gamma| \,/\, \max|\Gamma|$;
-    se $e \ge \mathrm{tol}$, $\Gamma \leftarrow (1-D)\,\Gamma + D\,\Gamma_{calc}$ e volta a 2};
-  \node[io, right=0.5cm of e7] (o7) {$l$, $d_i$, $d_0$, $m$ por unidade de envergadura;
-    $C_L$, $C_{D_i}$, $C_{D_0}$, $C_M$, $C_l$, $E$};
-  \foreach \k in {0,...,7} {
-    \draw[setaio] (i\k) -- (e\k);
-    \draw[setaio] (e\k) -- (o\k);
-  }
-
-  % ---- saída sem convergência ----------------------------------------------------
-  \node[io, draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
-        below=0.2cm of o6] (nc) {Sem convergência: o erro não desce em 1000 iterações
-    (estagnação) ou $\alpha_{eff}$ sai da tabela 2D};
-  \draw[setaio, dashed, red!60!black] ([xshift=-0.5cm]e6.south east) |- (nc.west);
-
-  \path (e0.north) ++(0,0.6) coordinate (topo);
-  \node[titulo] at (i0 |- topo) {Entradas};
-  \node[titulo] at (o0 |- topo) {Saídas};
+    \node[io, left=1.0cm of e0, align=flush right] (i0) {Geometria: $b$, $c(y)$, $\varepsilon(y)$, $\delta(y)$;
+      $N = 80$ fatias uniformes};
+    \node[io, left=1.0cm of e1, align=flush right] (i1) {$\alpha$, $V_\infty$, $c_r$;
+      $c_l(\alpha + \varepsilon_{raiz})$ do perfil da raiz};
+    \node[io, left=1.0cm of e2, align=flush right] (i2) {$\Gamma_n$, $\theta_n$, $b$, $V_\infty$;
+      $\Gamma = 0$ nas pontas};
+    \node[io, left=1.0cm of e3, align=flush right] (i3) {$\alpha$, $\varepsilon_n$, $\alpha_{i,n}$};
+    \node[io, left=1.0cm of e4, align=flush right] (i4) {$\alpha_{eff,n}$, $\delta_n$; tabelas do CFD
+      (interpolação pchip)};
+    \node[io, left=1.0cm of e5, align=flush right] (i5) {$V_\infty$, $c_n$, $c_{l,n}$};
+    \node[io, left=1.0cm of e6, align=flush right] (i6) {$\Gamma$, $\Gamma_{calc}$;
+      $\mathrm{tol} = 10^{-8}$, $D = 0{,}1$, máximo de $5\times10^{4}$ iterações};
+    \node[io, left=1.0cm of e7, align=flush right] (i7) {$\Gamma_n$, $\alpha_{i,n}$, $c_{d,n}$, $c_{m,n}$;
+      $\rho_\infty$, $V_\infty$, $S$, $b$, $\bar c$};
+  
+    % ---- saídas -------------------------------------------------------------------
+    \node[io, right=0.5cm of e0] (o0) {$y_n$, $\theta_n = \arccos(2y_n/b)$, $\Delta y$, $c_n$, $\varepsilon_n$, $\delta_n$};
+    \node[io, right=0.5cm of e1] (o1) {$\Gamma(y) = \Gamma_0\sqrt{1-(2y/b)^2}$, com
+      $\Gamma_0 = \tfrac12 V_\infty c_r c_l$};
+    \node[io, right=0.5cm of e2] (o2) {$\alpha_{i,n}$ (integral de Glauert com L'Hôpital,
+      diferenças finitas e regra dos trapézios)};
+    \node[io, right=0.5cm of e3] (o3) {$\alpha_{eff,n} = \alpha + \varepsilon_n - \alpha_{i,n}$};
+    \node[io, right=0.5cm of e4] (o4) {$c_{l,n}$, $c_{d,n}$, $c_{m,n}$; NaN fora da tabela};
+    \node[io, right=0.5cm of e5] (o5) {$\Gamma_{calc,n} = \tfrac12 V_\infty c_n c_{l,n}$};
+    \node[io, right=0.5cm of e6] (o6) {$e = \max|\Gamma_{calc}-\Gamma| \,/\, \max|\Gamma|$;
+      se $e \ge \mathrm{tol}$, $\Gamma \leftarrow (1-D)\,\Gamma + D\,\Gamma_{calc}$ e volta a 2};
+    \node[io, right=0.5cm of e7] (o7) {$l$, $d_i$, $d_0$, $m$ por unidade de envergadura;
+      $C_L$, $C_{D_i}$, $C_{D_0}$, $C_M$, $C_l$, $E$};
+    \foreach \k in {0,...,7} {
+      \draw[setaio] (i\k) -- (e\k);
+      \draw[setaio] (e\k) -- (o\k);
+    }
+  
+    % ---- saída sem convergência ----------------------------------------------------
+    \node[io, draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
+          below=0.2cm of o6] (nc) {Sem convergência: o erro não desce em 1000 iterações
+      (estagnação) ou $\alpha_{eff}$ sai da tabela 2D};
+    \draw[setaio, dashed, red!60!black] ([xshift=-0.5cm]e6.south east) |- (nc.west);
+  
+    \path (e0.north) ++(0,0.6) coordinate (topo);
+    \node[titulo] at (i0 |- topo) {Entradas};
+    \node[titulo] at (o0 |- topo) {Saídas};
+  \fi
 \end{tikzpicture}

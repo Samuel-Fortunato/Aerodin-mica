@@ -1,0 +1,297 @@
+% Apresentação do C2: asa do Cirrus SR22, linha sustentadora não linear.
+% Compilar: latexmk -xelatex main.tex
+% Figuras: ../Solver/figures (geradas por run_all.m). Números: ../Solver/results.
+% Só factos e figuras. As caixas "[explicação: nome]" ficam para quem apresenta.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\setsansfont{Liberation Sans}
+\usepackage[portuguese]{babel}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-digits=false}
+\usepackage{booktabs}
+\usepackage{catchfile}
+% tabela de parâmetros do relatório (results/parametros.tex) com o cabeçalho
+% "Perfil 2D da raiz" encurtado para caber no slide
+\ExplSyntaxOn
+\NewDocumentCommand{\tabelaParametros}{m}{
+  \CatchFileDef{\l_tmpa_tl}{#1}{}
+  \tl_replace_once:Nnn \l_tmpa_tl {Perfil~2D~da~raiz} {Perfil~2D}
+  \tl_use:N \l_tmpa_tl
+}
+\ExplSyntaxOff
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+
+% ---- aspeto ---------------------------------------------------------------------
+\definecolor{uaazul}{RGB}{0,62,110}
+\setbeamercolor{structure}{fg=uaazul}
+\setbeamercolor{frametitle}{fg=uaazul}
+\setbeamercolor{title}{fg=uaazul}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=0.5cm, text margin right=0.5cm}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.25cm}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\hfill
+  \raisebox{-0.05cm}{\includegraphics[height=0.5cm]{../relatorio/imagens/ua_dem_cortado.png}}\par
+  \vspace{-0.1cm}{\color{uaazul}\rule{\textwidth}{0.6pt}}%
+}
+% rodapé: quem apresenta + número do slide
+\newcommand{\orador}{}
+\newcommand{\quem}[1]{\renewcommand{\orador}{#1}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.45cm,dp=0.2cm,leftskip=0.5cm,rightskip=0.5cm]{}%
+    \small\color{gray!70!black}%
+    C2 -- Asa do Cirrus SR22\hfill
+    \ifx\orador\empty\else\textbf{\color{uaazul}\orador}\hfill\fi
+    \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}
+
+% caixa vazia para a explicação de quem apresenta
+\newcommand{\explicacao}[2][0.7cm]{%
+  \fcolorbox{red!70!black}{red!3}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+    {\centering\color{red!70!black}[explicação: #2]}}}
+
+% estilos do diagrama de blocos (os mesmos nomes do relatório, tamanhos para slide)
+\tikzset{
+  etapa/.style={draw, rounded corners=2pt, fill=blue!6, align=left,
+                text width=5.45cm, minimum height=0.52cm, font=\small, inner sep=3pt},
+  io/.style={align=flush left, text width=5.2cm, font=\small},
+  seta/.style={-{Stealth[length=2mm]}, thick},
+  setaio/.style={-{Stealth[length=1.6mm]}, gray!70!black},
+  titulo/.style={font=\small\bfseries, text=gray!60!black},
+}
+
+\newcommand{\fig}{../Solver/figures}
+
+\title{Caso de estudo C2: Aerodinâmica da asa}
+\subtitle{Asa do Cirrus SR22 pela teoria da linha sustentadora não linear}
+\author{Gonçalo \and Lucka \and Samuel \and Shany}
+\institute{Aerodinâmica (43947), Universidade de Aveiro, 2026/2027}
+\date{18 de dezembro de 2026}
+
+\begin{document}
+
+% ---- 1. título ------------------------------------------------------------------
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \centering
+  \includegraphics[height=1.1cm]{../relatorio/imagens/ua_dem_cortado.png}\par\vspace{0.6cm}
+  {\usebeamercolor[fg]{title}\usebeamerfont{title}\Large\bfseries\inserttitle\par}
+  \vspace{0.25cm}
+  {\large\insertsubtitle\par}
+  \vspace{0.8cm}
+  {\large Gonçalo, Lucka, Samuel e Shany\par}
+  \vspace{0.3cm}
+  {\insertinstitute\par}
+  \vspace{0.2cm}
+  {\insertdate\par}
+\end{frame}}
+
+% ---- 2. geometria e condições de voo ---------------------------------------------
+\quem{Lucka}
+\begin{frame}{Aeronave, geometria e condições de voo}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \includegraphics[width=\linewidth]{\fig/planta.pdf}\par\vspace{0.2cm}
+      \small Modelo CAD do grupo: trapézio por semiasa, sem torção nem diedro, perfil
+      Roncz/Marske-7 em toda a envergadura.
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \small
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        $b$ & \SI{11.67}{m} \\
+        $S$ & \SI{13.46}{m^2} \\
+        $\Lambda = b^2/S$ & \num{10.12} \\
+        $\lambda = c_t/c_r$ & \num{0.4455} \\
+        $c_r$, $c_t$ & \SI{1.596}{m}, \SI{0.711}{m} \\
+        MAC & \SI{1.210}{m} \\
+        Ailerons, $y$ & \SIrange{3.72}{5.20}{m} \\
+        Ailerons, $c_a/c$ & \num{0.267} a \num{0.217} \\
+        \midrule
+        $V_\infty$ & \SI{95}{m/s} \\
+        Altitude & $\approx \SI{2500}{m}$ (ISA) \\
+        $\rho_\infty$ & \SI{0.957}{kg/m^3} \\
+        $Re$ ($c = \SI{1}{m}$) & \num{5.3e6} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- 3. curvas 2D (CFD) -------------------------------------------------------------
+\quem{Gonçalo}
+\begin{frame}{Curvas 2D do perfil (CFD)}
+  \centering
+  \includegraphics[width=0.9\linewidth]{\fig/cfd_2d.pdf}\par\vspace{0.1cm}
+  \begin{itemize}\small\setlength{\itemsep}{1pt}
+    \item OpenFOAM, Roncz/Marske-7, $\alpha$ de \SI{-10}{\degree} a \SI{20}{\degree} (passo de \SI{1}{\degree}),
+      $Re = \num{5.3e6}$ ($c = \SI{1}{m}$).
+    \item Momento medido no bordo de ataque e passado para $c/4$:
+      $c_{m,c/4} = c_{m,BA} + 0{,}25\,(c_l\cos\alpha + c_d\sin\alpha)$.
+    \item A vermelho, casos que chegaram às 6000 iterações sem convergir.
+  \end{itemize}
+\end{frame}
+
+% ---- 4. método ------------------------------------------------------------------------
+\quem{Shany}
+\begin{frame}{Método: linha sustentadora não linear iterativa}
+  \begin{columns}[T]
+    \begin{column}{0.635\textwidth}
+      \centering
+      \def\DiagramaCompacto{}
+      \input{../relatorio/figuras/diagrama_llt}
+    \end{column}
+    \begin{column}{0.355\textwidth}
+      \small
+      \textbf{Parâmetros}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item $N = 80$ fatias uniformes
+        \item $D = 0{,}1$, $\mathrm{tol} = 10^{-8}$, no máximo \num{50000} iterações
+        \item Asa completa, sem simetria imposta
+      \end{itemize}
+      \vspace{0.1cm}
+      \textbf{Validação} (\texttt{tests/})
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item C-212 dos slides: 44 iterações, $C_L = \num{0.287}$, $C_{D_i} = \num{0.0027}$
+        \item Asa elíptica: erro $< \SI{0.2}{\percent}$
+        \item Glauert: erro $< \SI{0.3}{\percent}$ em $C_L$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- 5. convergência e distribuições ----------------------------------------------------
+\begin{frame}{Convergência em $N$ e distribuições na envergadura}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{\fig/convergencia_N.pdf}\par\vspace{0.15cm}
+      \small\raggedright
+      $\alpha = \SI{5}{\degree}$. Com $N = 80$, $C_L$ fica a \SI{0.10}{\percent} e $C_{D_i}$ a
+      \SI{0.29}{\percent} dos valores com $N = 320$.\par\vspace{0.15cm}
+      Início da perda: $\alpha = \SI{16.75}{\degree}$, em $2y/b = \num{0.59}$.\par
+      Sem convergência a partir de $\alpha = \SI{18.75}{\degree}$.\par\vspace{0.25cm}
+      \explicacao[1.2cm]{Shany}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=0.95\linewidth]{\fig/distribuicoes_envergadura.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- 6. curvas da asa vs perfil 2D --------------------------------------------------------
+\quem{Gonçalo}
+\begin{frame}{Curvas da asa e do perfil 2D da raiz}
+  \begin{columns}[T]
+    \begin{column}{0.315\textwidth}
+      \includegraphics[width=\linewidth]{\fig/curvas_asa_CL.pdf}
+    \end{column}
+    \begin{column}{0.315\textwidth}
+      \includegraphics[width=\linewidth]{\fig/curvas_asa_CM.pdf}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \setlength{\tabcolsep}{2pt}
+      \tabelaParametros{../Solver/results/parametros.tex}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  {\small A tracejado, o perfil 2D da raiz (CFD). Cruzes vermelhas: $\alpha$ sem convergência.\par}
+  \vspace{0.15cm}
+  \explicacao{Gonçalo}
+\end{frame}
+
+% ---- 7. resistência, polar e eficiência ----------------------------------------------------
+\begin{frame}{Resistência, polar e eficiência}
+  \centering
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \includegraphics[width=\linewidth]{\fig/curvas_asa_CD.pdf}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \includegraphics[width=\linewidth]{\fig/curvas_asa_polar.pdf}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \includegraphics[width=\linewidth]{\fig/curvas_asa_E.pdf}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \small
+  $C_D = C_{D_0} + C_{D_i}$, entre \SI{-10}{\degree} e \SI{20}{\degree}. A tracejado, o perfil 2D da
+  raiz. $E_{max} = \num{19.8}$ a $\alpha = \SI{4.25}{\degree}$ (asa) e \num{30.0} a \SI{5.50}{\degree}
+  (perfil 2D).
+\end{frame}
+
+% ---- 8. pressões ------------------------------------------------------------------------------
+\quem{Samuel}
+\begin{frame}{Distribuição de pressões a $\alpha = \SI{5}{\degree}$}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \includegraphics[width=\linewidth]{\fig/pressoes_Cp_seccoes.pdf}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\linewidth]{\fig/pressoes_mapa.pdf}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  {\small Método dos painéis do C1 ($N = 260$) em cada secção, no $\alpha_{eff}(y)$ da solução
+  convergida.\par}
+  \vspace{0.15cm}
+  \explicacao{Samuel}
+\end{frame}
+
+% ---- 9. ailerons --------------------------------------------------------------------------------
+\quem{Lucka}
+\begin{frame}{Deflexão assimétrica dos ailerons, $\alpha = \SI{5}{\degree}$}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \includegraphics[width=\linewidth]{\fig/ailerons/aileron_lift_span.pdf}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \includegraphics[width=\linewidth]{\fig/ailerons/aileron_drag_span.pdf}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \setlength{\tabcolsep}{2pt}
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        $\delta_a$ & \SI{0}{\degree} & \SI{2}{\degree} & \SI{5}{\degree} \\
+        \midrule
+        $C_L$     & \num{0.4965} & \num{0.4966} & \num{0.4956} \\
+        $C_D$     & \num{0.02520} & \num{0.02534} & \num{0.02609} \\
+        $C_{D_i}$ & \num{0.00790} & \num{0.00801} & \num{0.00861} \\
+        $C_l$     & \num{0} & \num{-0.00696} & \num{-0.01805} \\
+        \bottomrule
+      \end{tabular}\par\vspace{0.2cm}
+      $\tau = \num{0.600}$ (perfis delgados)\par
+      $+\delta_a$ à direita, $-\delta_a$ à esquerda
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \explicacao{Lucka}
+\end{frame}
+
+% ---- 10. alongamento ------------------------------------------------------------------------------
+\begin{frame}{Influência do alongamento}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \includegraphics[width=\linewidth]{\fig/aspect_ratio/AR_efficiency_max.pdf}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \includegraphics[width=\linewidth]{\fig/aspect_ratio/AR_polar.pdf}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  {\small $S$, $\lambda$ e perfil constantes. $E_{max}$ vai de \num{14.5} ($\Lambda = 4$) a
+  \num{23.3} ($\Lambda = 20$).\par SR22 ($\Lambda = \num{10.12}$): $E_{max} = \num{19.8}$.\par}
+  \vspace{0.1cm}
+  \explicacao{Lucka}
+\end{frame}
+
+\end{document}
