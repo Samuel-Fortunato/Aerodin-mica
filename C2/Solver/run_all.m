@@ -22,6 +22,7 @@ scripts = {
     fullfile(root, 'studies', 'study_spanwise.m')
     fullfile(root, 'studies', 'study_planform.m')
     fullfile(root, 'studies', 'study_wing_curves.m')
+    fullfile(root, 'studies', 'plot_cfd_2d.m')
     fullfile(root, 'studies', 'study_airfoil_ailerons.m')
     fullfile(root, 'studies', 'study_ailerons.m')
     fullfile(root, 'studies', 'study_aspect_ratio.m')
@@ -30,6 +31,14 @@ scripts = {
 
 visOld = get(groot, 'DefaultFigureVisible');
 set(groot, 'DefaultFigureVisible', 'off');
+% tema claro em todas as figuras: com o tema "auto" o MATLAB >= R2025a segue
+% o tema escuro do sistema e as figuras saem com fundo preto.
+% TemporaryValue só vale nesta sessão do MATLAB.
+try
+    s = settings;
+    s.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light';
+catch
+end
 tAll = tic;
 for i = 1:numel(scripts)
     [~, name] = fileparts(scripts{i});
