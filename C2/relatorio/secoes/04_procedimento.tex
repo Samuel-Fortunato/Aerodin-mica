@@ -19,6 +19,15 @@ sustentadora de Prandtl na sua versão não linear, resolvida de forma iterativa
     pontos de controlo, tolerância e número máximo de iterações. Deve explicar-se como se deteta a
     não convergência e como se interpreta fisicamente.
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\input{figuras/diagrama_llt}
+\caption{Diagrama de blocos do solver da linha sustentadora não linear (\texttt{solveLLT.m} e
+\texttt{wingCoefficients.m}). Entre parênteses, as equações dos slides do Tópico 5. A seta da
+esquerda é o ciclo iterativo e a caixa a tracejado é a saída sem convergência.}
+\label{fig:diagrama}
+\end{figure}
 \subsection*{Verificação do código}
 
 \begin{itemize}
