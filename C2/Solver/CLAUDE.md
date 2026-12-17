@@ -10,8 +10,8 @@ os números das equações estão nos comentários do código.
 - Tudo de uma vez (testes + exemplo + estudos + figuras): `matlab -batch "run_all"`
 - Testes: `matlab -batch "run_tests"`  ou  `octave --no-gui --eval "run_tests"`
 - Exemplo: `matlab -batch "exemplo"`
-- Estudos (geram figuras em `figures/` e CSV em `results/`):
-  `studies/study_convergence_N.m`, `studies/study_spanwise.m`
+- Estudos (geram figuras em `figures/` e CSV em `results/`): `studies/study_*.m`
+  (ordem e dependências em `run_all.m`; o que cada um cumpre em `REQUISITOS.md`)
 
 Correr `run_tests` depois de QUALQUER alteração em `src/`, `airfoils/` ou
 `geometry/`. Os 6 testes têm de passar.

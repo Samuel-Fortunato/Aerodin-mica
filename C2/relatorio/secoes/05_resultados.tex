@@ -20,6 +20,69 @@ ailerons sem deflexão. Estes resultados devem conter (pelo menos) as seguintes 
     $\Gamma (y)$) e o ângulo de ataque induzido $\alpha_{i}(y)$. Deve indicar-se em que secção da
     asa se inicia a perda e explicar-se porquê.
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/curvas_asa_CL.pdf}
+  \caption{$C_L(\alpha)$ da asa e $c_l(\alpha)$ do perfil 2D da raiz.}
+  \label{fig:curvas_CL}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/curvas_asa_CM.pdf}
+  \caption{$C_{M,c/4}(\alpha)$ da asa e $c_{m,c/4}(\alpha)$ do perfil 2D da raiz.}
+  \label{fig:curvas_CM}
+\end{subfigure}
+\caption{Curvas de sustentação e de momento da asa, entre $-10^\circ$ e $20^\circ$, com as curvas 2D do
+CFD sobrepostas. As cruzes vermelhas marcam os ângulos em que o método não convergiu.}
+\label{fig:curvas_CL_CM}
+\end{figure}
+
+\tbd{análise: efeitos 3D em $C_L(\alpha)$ e $C_{M,c/4}(\alpha)$ face ao perfil 2D da raiz}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/curvas_asa_CD.pdf}
+  \caption{$C_D(\alpha)$, com $C_{D_0}$ e $C_{D_i}$, e $c_d$ do perfil 2D.}
+  \label{fig:curvas_CD}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/curvas_asa_polar.pdf}
+  \caption{Polar $C_L(C_D)$ da asa.}
+  \label{fig:curvas_polar}
+\end{subfigure}
+\caption{Resistência da asa e polar, entre $-10^\circ$ e $20^\circ$.}
+\label{fig:curvas_CD_polar}
+\end{figure}
+
+\tbd{análise: contribuições de $C_{D_0}$ e $C_{D_i}$ e forma da polar}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{../Solver/figures/curvas_asa_E.pdf}
+\caption{Eficiência aerodinâmica $E=L/D$ da asa em função de $\alpha$, com $c_l/c_d$ do perfil 2D da
+raiz como referência.}
+\label{fig:curvas_E}
+\end{figure}
+
+\tbd{análise: $E(\alpha)$ da asa face ao perfil 2D}
+
+\begin{table}[H]
+\centering
+\caption{Parâmetros característicos da asa e do perfil 2D da raiz. $C_{L\alpha}$ por ajuste linear
+entre $-4^\circ$ e $8^\circ$, $C_{L,max}$ e $E_{max}$ com um varrimento de $0{,}25^\circ$ à volta do
+máximo (só pontos convergidos).}
+\label{tab:parametros}
+\input{../Solver/results/parametros.tex}
+\end{table}
+
+\tbd{análise: comparação dos parâmetros da asa com os do perfil 2D (efeitos 3D da asa finita)}
+
 \subsection*{Distribuição de pressões sobre a asa}
 
 \begin{itemize}
@@ -30,6 +93,29 @@ ailerons sem deflexão. Estes resultados devem conter (pelo menos) as seguintes 
   \item Deve apresentar-se um mapa de contornos de $C_{p}$ sobre a forma em planta, no extradorso e
     no intradorso, construído a partir de todas as secções calculadas.
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{../Solver/figures/pressoes_Cp_seccoes.pdf}
+\caption{Distribuição de $C_p(x/c)$ na raiz, a \SI{50}{\percent} e a \SI{90}{\percent} da
+semienvergadura, para $\alpha=5^\circ$, calculada com o método dos painéis do C1 ($N=260$) no ângulo
+efetivo $\alpha_{eff}(y)$ de cada secção.}
+\label{fig:cp_seccoes}
+\end{figure}
+
+\tbd{análise: diferenças de $C_p$ entre as três secções}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../Solver/figures/pressoes_mapa.pdf}
+\caption{Mapa de $C_p$ sobre a forma em planta no extradorso e no intradorso, para $\alpha=5^\circ$,
+construído com todas as secções da semiasa direita e espelhado para a esquerda (solução simétrica com
+os ailerons sem deflexão).}
+\label{fig:cp_mapa}
+\end{figure}
+
+\tbd{análise: distribuição de pressões ao longo da envergadura no mapa}
+
 \subsection*{Influência do alongamento na eficiência aerodinâmica}
 
 \begin{itemize}
