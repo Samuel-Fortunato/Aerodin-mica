@@ -77,32 +77,68 @@ Depois desta conversão, $c_{m,c/4}$ varia pouco na zona linear (entre $+0{,}016
 seria de esperar perto do centro aerodinâmico. Entre os pontos da tabela interpolou-se com
 \texttt{pchip}, para não aparecerem oscilações perto do $c_{l,max}$.
 
+
 \subsection*{Modelação dos ailerons}
 
-Para os ailerons usou-se a teoria dos perfis delgados~\cite{anderson}. Defletir o aileron de $\delta$
-(positivo com o bordo de fuga para baixo) é o mesmo que somar à linha média um declive
-$\mathrm{d}z/\mathrm{d}x=-\delta$ a partir da charneira, em $x_h=c\,(1-c_a/c)$. Substituindo na
-expressão do ângulo de sustentação nula, com $x=\frac{c}{2}(1-\cos\theta)$,
+Para obter as características aerodinâmicas das secções
+com os ailerons defletidos, recorreu-se à teoria dos
+perfis delgados~\cite{anderson}, utilizando as curvas do
+perfil original obtidas por CFD.
+
+Adotou-se uma deflexão positiva ($\delta>0$)
+quando o bordo de fuga do aileron se desloca
+para baixo e negativa no sentido contrário.
+
+Considerando a corda relativa média do aileron,
+$c_a/c=0{,}242$, determinou-se a posição da charneira
+e a respetiva transformação angular:
+
 \begin{equation}
-  \alpha_{L0}=-\frac{1}{\pi}\int_0^\pi \frac{\mathrm{d}z}{\mathrm{d}x}(\cos\theta-1)\,\mathrm{d}\theta,
+    \frac{x_h}{c}=1-\frac{c_a}{c}=0{,}758,
+    \qquad
+    \theta_h=\cos^{-1}\left(1-2\frac{x_h}{c}\right).
 \end{equation}
-obtém-se
+
+O fator de eficácia teórico do aileron é dado por
+
 \begin{equation}
-  \Delta\alpha_{L0} = -\tau\,\delta, \qquad
-  \tau = 1-\frac{\theta_h-\sin\theta_h}{\pi}, \qquad \cos\theta_h = 1-\frac{2x_h}{c},
+    \tau=1-\frac{\theta_h-\sin\theta_h}{\pi}
+    =\ResNum{3}{\ResAileronTau}.
+    \label{eq:aileron_tau}
 \end{equation}
-Com a corda relativa média, $c_a/c=0{,}242$, fica $\theta_h=121{,}1^\circ$ e $\tau=\ResNum{3}{\ResAileronTau}$.
-Como a deflexão não muda o declive da curva, as curvas com
-aileron obtiveram-se deslocando as do CFD, $c_l(\alpha,\delta)=c_l(\alpha+\tau\delta,0)$, e da mesma
-forma para $c_d$ e $c_m$ (Figura~\ref{fig:ailerons_cl}). Isto obriga a admitir que o $c_{l,max}$ não
-muda com a deflexão e a ignorar a variação de $c_m$ causada pelo aileron e as perdas de eficácia por
-efeitos viscosos. Como o estudo dos ailerons é feito a $5^\circ$, longe da perda, não esperamos que
-isto pese muito nos resultados.
+
+A variação do ângulo de sustentação nula e o ângulo
+de ataque equivalente são determinados por
+
+\begin{equation}
+    \Delta\alpha_{L0}=-\tau\delta,
+    \qquad
+    \alpha_{eq}=\alpha+\tau\delta.
+    \label{eq:aileron_alphaeq}
+\end{equation}
+
+No modelo utilizado, uma deflexão de $1^\circ$
+corresponde a um deslocamento angular equivalente
+de aproximadamente $0{,}6^\circ$. As curvas para
+as cinco deflexões foram obtidas por deslocamento
+angular das curvas originais:
+
+\begin{equation}
+    c_l(\alpha,\delta)
+    =c_l(\alpha+\tau\delta,0).
+\end{equation}
+
+Aplicou-se a mesma aproximação às curvas de resistência
+e de momento, sem realizar novas simulações CFD
+com a geometria defletida. A Figura~\ref{fig:ailerons_cl}
+apresenta as curvas de sustentação obtidas.
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=0.62\linewidth]{../Solver/figures/airfoil_ailerons/aileron_CL_2D.pdf}
-\caption{Curvas $c_l(\alpha)$ do perfil para $\delta=-5^\circ$, $-2^\circ$, $0^\circ$, $2^\circ$ e
-$5^\circ$, obtidas deslocando a curva do CFD de $\tau\delta$, com $\tau=\ResNum{3}{\ResAileronTau}$.}
-\label{fig:ailerons_cl}
+    \centering
+    \includegraphics[width=0.62\linewidth]
+    {../Solver/figures/airfoil_ailerons/aileron_CL_2D.pdf}
+    \caption{Curvas de sustentação do perfil para
+    $\delta=-5^\circ,-2^\circ,0^\circ,2^\circ$ e
+    $5^\circ$.}
+    \label{fig:ailerons_cl}
 \end{figure}

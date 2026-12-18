@@ -178,46 +178,224 @@ geométrica e as condições de escoamento consideradas, sem deflexão dos ailer
 As distribuições observadas são consistentes com as curvas da Figura~\ref{fig:cp_seccoes}.
 
 \subsection*{Influência do alongamento na eficiência aerodinâmica}
+O estudo da influência do alongamento foi realizado mantendo constantes a superfície alar ($S=\SI{13.461}{m^2}$), o estreitamento ($\lambda=0{,}44549$) e o perfil aerodinâmico.
+
+Consideraram-se os alongamentos $\Lambda=4,6,8,10{,}117,12,16,20$, determinando-se as dimensões de cada geometria através de
+
+\begin{equation}
+    b=\sqrt{\Lambda S},
+    \qquad
+    c_r=\frac{2S}{b(1+\lambda)},
+    \qquad
+    c_t=\lambda c_r.
+\end{equation}
+
+Para cada geometria utilizaram-se 80 fatias e ângulos de ataque entre $-10^\circ$ e $20^\circ$, com incrementos de $1^\circ$, perfazendo um total de 217 casos de cálculo.
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=0.49\linewidth]{../Solver/figures/aspect_ratio/AR_polar.pdf}\hfill
-\includegraphics[width=0.49\linewidth]{../Solver/figures/aspect_ratio/AR_efficiency.pdf}
-\caption{Polares e eficiência aerodinâmica para os alongamentos estudados.}
-\label{fig:AR_curves}
+    \centering
+    \includegraphics[width=0.49\linewidth]
+    {../Solver/figures/aspect_ratio/AR_polar.pdf}
+    \hfill
+    \includegraphics[width=0.49\linewidth]
+    {../Solver/figures/aspect_ratio/AR_efficiency.pdf}
+    \caption{Polares e eficiência aerodinâmica para os diferentes alongamentos estudados.}
+    \label{fig:AR_curves}
 \end{figure}
+
+Para valores constantes do coeficiente de sustentação e do fator de eficiência de envergadura, o aumento do alongamento permite reduzir o coeficiente de resistência induzida, de acordo com a Equação~\ref{eq:alongamento_cdi}.
+
+\begin{equation}
+    C_{D_i}=\frac{C_L^2}{\pi e\Lambda},
+    \label{eq:alongamento_cdi}
+\end{equation}
+
+Os resultados apresentados na Figura~\ref{fig:AR_curves}
+demonstram a influência do alongamento na relação entre os
+coeficientes de sustentação e de resistência.
+
+Graficamente, a eficiência aerodinâmica máxima corresponde
+ao declive máximo de uma reta que passa pela origem e é
+tangente à polar aerodinâmica. Com o aumento do alongamento,
+as polares deslocam-se para a esquerda no ramo de sustentação
+positiva, permitindo obter uma maior eficiência aerodinâmica.
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=0.6\linewidth]{../Solver/figures/aspect_ratio/AR_efficiency_max.pdf}
-\caption{Eficiência máxima em função do alongamento.}
-\label{fig:AR_emax}
+    \centering
+    \includegraphics[width=0.6\linewidth]
+    {../Solver/figures/aspect_ratio/AR_efficiency_max.pdf}
+    \caption{Eficiência aerodinâmica máxima em função do alongamento.}
+    \label{fig:AR_emax}
 \end{figure}
 
-\tbd{Autores: interpretar a influência do alongamento.}
+
+Na Figura~\ref{fig:AR_emax}, a eficiência máxima
+obtida para $\Lambda=4$ é de
+$\ResNum{2}{\ResAREmaxFour}$, passando para
+$\ResNum{2}{\ResAREmaxRef}$ no alongamento original
+do SR22 e para $\ResNum{2}{\ResAREmaxTwenty}$
+quando $\Lambda=20$.
+
+Os máximos foram obtidos para ângulos de ataque
+de $4^\circ$ e $5^\circ$, considerando o incremento
+angular de $1^\circ$ utilizado no estudo.
+
+Dos 217 casos analisados, 204 convergiram inicialmente
+e três foram recuperados utilizando um fator de
+relaxação de $D=0{,}03$, obtendo-se um total de
+207 soluções convergidas. O estudo de sensibilidade à discretização utilizou
+$N=40,80,120,160,240$, considerando $N=240$ como
+referência numérica. Para $\Lambda=20$, o erro
+relativo de $C_{D_i}$ com $N=80$ foi de
+$0{,}503\,\%$, ligeiramente superior ao critério
+de $0{,}5\,\%$ adotado.
+
 
 \subsection*{Deflexão assimétrica dos ailerons}
+O estudo da deflexão assimétrica foi realizado para
+um ângulo de ataque constante de $\alpha=5^\circ$,
+considerando $\delta_a=0^\circ,2^\circ,5^\circ$.
+
+Adotou-se uma deflexão de $+\delta_a$ no aileron
+direito e de $-\delta_a$ no esquerdo. Das 80 fatias
+utilizadas na discretização da asa, dez correspondem
+a cada aileron, permanecendo as restantes 60 sem
+deflexão. As características aerodinâmicas locais foram
+obtidas a partir do modelo descrito na secção
+de modelação dos ailerons, considerando:
+
+\begin{equation}
+    \alpha_{eq}(y)
+    =\alpha_{eff}(y)+\tau\delta(y).
+\end{equation}
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=0.49\linewidth]{../Solver/figures/ailerons/aileron_lift_span.pdf}\hfill
-\includegraphics[width=0.49\linewidth]{../Solver/figures/ailerons/aileron_drag_span.pdf}
-\caption{Distribuições de sustentação e resistência por unidade de envergadura para $\delta_a=0^\circ,2^\circ,5^\circ$, com $\alpha=5^\circ$.}
-\label{fig:aileron_span}
+    \centering
+    \includegraphics[width=0.49\linewidth]
+    {../Solver/figures/ailerons/aileron_lift_span.pdf}
+    \hfill
+    \includegraphics[width=0.49\linewidth]
+    {../Solver/figures/ailerons/aileron_drag_span.pdf}
+    \caption{Distribuição do coeficiente de sustentação
+    local $c_l(y)$ e da resistência por unidade de
+    envergadura $d(y)$, para $\delta_a=0^\circ,
+    2^\circ,5^\circ$, com $\alpha=5^\circ$.}
+    \label{fig:aileron_span}
 \end{figure}
-\begin{table}[H]
-\centering
-\caption{Coeficientes da asa para deflexão assimétrica dos ailerons, a $\alpha=5^\circ$.}
-\label{tab:aileron_coeff}
-\begin{tabular}{ccccc}
-\toprule
-$\delta_a$ [\si{\degree}] & $C_L$ & $C_D$ & $C_{D_i}$ & $C_l$ \\
-\midrule
-0 & \ResNum{5}{\ResAileronZeroCL} & \ResNum{5}{\ResAileronZeroCD} & \ResNum{5}{\ResAileronZeroCDi} & \ResNum{5}{\ResAileronZeroRoll} \\
-2 & \ResNum{5}{\ResAileronTwoCL} & \ResNum{5}{\ResAileronTwoCD} & \ResNum{5}{\ResAileronTwoCDi} & \ResNum{5}{\ResAileronTwoRoll} \\
-5 & \ResNum{5}{\ResAileronFiveCL} & \ResNum{5}{\ResAileronFiveCD} & \ResNum{5}{\ResAileronFiveCDi} & \ResNum{5}{\ResAileronFiveRoll} \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-\tbd{Autores: explicar a alteração das distribuições, a variação de $C_L$ e o momento de balanço.}
+Na Figura~\ref{fig:aileron_span}, observa-se a
+alteração da distribuição do coeficiente de
+sustentação ao longo da envergadura para as
+diferentes deflexões dos ailerons.
+
+Na semiasa esquerda, o aumento da magnitude da
+deflexão negativa provoca uma redução do coeficiente
+de sustentação local. Na semiasa direita verifica-se
+o comportamento contrário, associado à deflexão
+positiva do aileron e ao aumento do ângulo de ataque
+equivalente do perfil.
+
+Relativamente à distribuição de resistência por
+unidade de envergadura, o caso sem deflexão apresenta
+uma distribuição simétrica, com um máximo na raiz
+da asa, onde a corda é maior.
+
+Com a deflexão dos ailerons, observa-se um aumento
+da resistência local na região do aileron direito
+e uma redução na região do aileron esquerdo,
+sendo estas diferenças mais pronunciadas para
+a deflexão de $5^\circ$.
+
+As variações de sustentação em cada semiasa
+apresentam sinais opostos e compensam-se
+aproximadamente no cálculo da sustentação global,
+justificando a reduzida variação de $C_L$.
+
+No entanto, no cálculo do momento de balanço,
+a diminuição da sustentação na semiasa esquerda
+atua com um braço negativo, enquanto o aumento
+da sustentação na semiasa direita atua com um
+braço positivo. Assim, os produtos das variações
+de sustentação pelos respetivos braços apresentam
+o mesmo sinal, somando-se as suas contribuições
+para o momento de balanço.
+
+
+\begin{table}[H]
+    \centering
+    \caption{Coeficientes aerodinâmicos da asa para
+    deflexão assimétrica dos ailerons, a
+    $\alpha=5^\circ$.}
+    \label{tab:aileron_coeff}
+    \begin{tabular}{cccccc}
+        \toprule
+        $\delta_a$ [$^\circ$] & $C_L$ & $C_D$
+        & $C_{D_i}$ & $C_l$ & $E$ \\
+        \midrule
+        0 &
+        \ResNum{5}{\ResAileronZeroCL} &
+        \ResNum{5}{\ResAileronZeroCD} &
+        \ResNum{5}{\ResAileronZeroCDi} &
+        \ResNum{5}{\ResAileronZeroRoll} &
+        \ResNum{2}{\ResAileronZeroE} \\
+
+        2 &
+        \ResNum{5}{\ResAileronTwoCL} &
+        \ResNum{5}{\ResAileronTwoCD} &
+        \ResNum{5}{\ResAileronTwoCDi} &
+        \ResNum{5}{\ResAileronTwoRoll} &
+        \ResNum{2}{\ResAileronTwoE} \\
+
+        5 &
+        \ResNum{5}{\ResAileronFiveCL} &
+        \ResNum{5}{\ResAileronFiveCD} &
+        \ResNum{5}{\ResAileronFiveCDi} &
+        \ResNum{5}{\ResAileronFiveRoll} &
+        \ResNum{2}{\ResAileronFiveE} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\begin{equation}
+    \Gamma(y)=\frac{1}{2}V_\infty c(y)c_l(y),
+    \qquad
+    \alpha_{eff}(y)=\alpha-\alpha_i(y).
+\end{equation}
+\begin{equation}
+    C_l=-\frac{1}{q_\infty Sb}
+    \int_{-b/2}^{b/2}y\,l(y)\,\mathrm{d}y.
+\end{equation}
+
+A deflexão dos ailerons modifica a distribuição
+de sustentação local. No cálculo da circulação
+considera-se tanto a deflexão de cada secção
+como a sua interação aerodinâmica com as restantes
+secções da asa. Estas não se comportam como
+perfis 2D independentes, uma vez que a circulação
+gera velocidades induzidas que modificam o ângulo
+de ataque efetivo.
+
+A diferença de sustentação entre as duas semiasas
+origina um momento em torno do eixo longitudinal
+da aeronave, determinado pela integração da
+sustentação local ponderada pelo respetivo braço
+em relação ao plano de simetria.
+
+Na Tabela~\ref{tab:aileron_coeff}, o coeficiente de
+momento de balanço é aproximadamente nulo para
+$\delta_a=0^\circ$. Para as deflexões de $2^\circ$
+e $5^\circ$, obtiveram-se, respetivamente,
+$C_l=\ResNum{5}{\ResAileronTwoRoll}$ e
+$C_l=\ResNum{5}{\ResAileronFiveRoll}$.
+
+Os momentos de balanço correspondentes são de
+aproximadamente $-4720$ e $-12246~\mathrm{N\,m}$.
+Os três casos convergiram em 140 iterações, com
+um resíduo inferior a $10^{-8}$. Para verificar
+a discretização, compararam-se os resultados de
+$N=80$ com os obtidos para $N=240$, considerando
+as deflexões de $2^\circ$ e $5^\circ$.
+
+Os erros relativos de $C_L$, $C_{D_i}$ e $C_l$
+foram inferiores a $0{,}5\,\%$ em ambos os casos,
+sendo o maior erro obtido de aproximadamente
+$0{,}30\,\%$.

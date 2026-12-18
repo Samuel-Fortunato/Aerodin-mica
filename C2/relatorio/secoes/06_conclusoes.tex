@@ -1,9 +1,12 @@
 \section{Conclusões}
 
-O código desenvolvido reproduziu o exemplo dos apontamentos e as soluções da asa
-elíptica e de Glauert, e com $N=80$ fatias os erros de discretização ficam abaixo de
-\SI{0.1}{\percent} em $C_L$ e de \SI{0.5}{\percent} em $C_{D_i}$, o que nos deu confiança para o usar
-no resto do trabalho.
+O código desenvolvido reproduziu o exemplo dos
+apontamentos e as soluções da asa elíptica e de
+Glauert. Para a geometria de referência do SR22,
+a $\alpha=5^\circ$, a discretização com $N=80$
+fatias apresentou erros relativos inferiores a
+$0{,}1\,\%$ em $C_L$ e a $0{,}5\,\%$ em $C_{D_i}$,
+relativamente à solução com $N=320$.
 
 Comparando a asa com o perfil, as diferenças vêm do \emph{downwash} dos vórtices livres. O declive da
 curva de sustentação baixa de $\ResQty{2}{\ResPerfilCLa}{rad^{-1}}$ para $\ResQty{2}{\ResAsaCLa}{rad^{-1}}$, o $C_{L,max}$ desce
