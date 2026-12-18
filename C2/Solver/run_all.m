@@ -27,6 +27,7 @@ scripts = {
     fullfile(root, 'studies', 'study_ailerons.m')
     fullfile(root, 'studies', 'study_aspect_ratio.m')
     fullfile(root, 'studies', 'study_pressures.m')
+    fullfile(root, 'export_latex_results.m')
     };
 
 visOld = get(groot, 'DefaultFigureVisible');
