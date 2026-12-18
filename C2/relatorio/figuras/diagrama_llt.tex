@@ -43,7 +43,7 @@
   % ---- modo compacto: só a saída sem convergência --------------------------------
   \node[draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
         align=flush left, text width=2.55cm, font=\small, right=0.35cm of e6] (nc) {Sem convergência:
-    estagnação ou $\alpha_{eff}$ fora da tabela};
+    estagnação, divergência, limite de iterações ou saída da tabela};
   \draw[setaio, dashed, red!60!black] (e6) -- (nc);
   \else
   % ---- entradas -----------------------------------------------------------------
@@ -87,8 +87,7 @@
   
     % ---- saída sem convergência ----------------------------------------------------
     \node[io, draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
-          below=0.2cm of o6] (nc) {Sem convergência: o erro não desce em 1000 iterações
-      (estagnação) ou $\alpha_{eff}$ sai da tabela 2D};
+          below=0.2cm of o6] (nc) {Sem convergência: estagnação do erro, divergência numérica, limite de iterações ou saída da tabela 2D};
     \draw[setaio, dashed, red!60!black] ([xshift=-0.5cm]e6.south east) |- (nc.west);
   
     \path (e0.north) ++(0,0.6) coordinate (topo);

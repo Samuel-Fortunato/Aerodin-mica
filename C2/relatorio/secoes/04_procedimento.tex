@@ -43,27 +43,30 @@ tracejado é a saída sem convergência.}
     $(\alpha_{eff,n},\delta_n)$. Fora da gama da tabela não se extrapola e o cálculo pára.
   \item \textbf{Nova circulação.} Pelo teorema de Kutta--Joukowski, $\Gamma_{calc,n}=\frac12V_\infty
     c_n c_{l,n}$.
-  \item \textbf{Critério de paragem.} Calcula-se $e=\max|\Gamma_{calc}-\Gamma|/\max|\Gamma|$. Se
+  \item \textbf{Critério de paragem.} Calcula-se $e=\max|\Gamma_{calc}-\Gamma|/\max|\Gamma|$ (equação 5.47 dos apontamentos). Na implementação, impõe-se um limite inferior de $10^{-12}V_\infty$ vezes a média das cordas discretizadas ao denominador, apenas para evitar divisão por zero. Se
     $e<10^{-8}$ a solução convergiu; senão, faz-se a relaxação
     $\Gamma\leftarrow(1-D)\,\Gamma+D\,\Gamma_{calc}$ e volta-se ao passo 2.
   \item \textbf{Pós-processamento.} Por unidade de envergadura, $l=\rho_\infty V_\infty\Gamma$,
     $d_i=l\sin\alpha_i$ (a sustentação local fica inclinada de $\alpha_i$ em relação ao vento
     não perturbado), $d_0=q_\infty c\,c_d$ e $m=q_\infty c^2c_{m,c/4}$. Integrando pela regra dos
-    trapézios, com $l=d=m=0$ nas pontas, obtêm-se $C_L=L/(q_\infty S)$, $C_{D_i}$, $C_{D_0}$,
-    $C_{M,c/4}=M/(q_\infty S\bar c)$, $E=L/D$ e $C_l$.
+    trapézios, admitindo $l=d=m=0$ nos nós das pontas, obtêm-se $C_L=L/(q_\infty S)$, $C_{D_i}$, $C_{D_0}$,
+    $C_{M,c/4}=M/(q_\infty S\bar c)$, $E=L/D$ e $C_l=-\int_{-b/2}^{b/2}l(y)y\,\mathrm{d}y/(q_\infty Sb)$, negativo para rolamento à esquerda.
 \end{etapas}
 
 \textbf{Parâmetros numéricos.} Usaram-se $N=80$ fatias iguais, tolerância $10^{-8}$, no máximo
 $5\times10^4$ iterações e fator de relaxação $D=0{,}1$. Com mais fatias foi preciso baixar $D$ para a
-iteração não divergir, e por isso para $N>100$ usa-se $D=10/N$. Com $N=80$, a solução a $5^\circ$
+iteração não divergir. Como escolha numérica da implementação (não prescrita nos apontamentos), para malhas uniformes usa-se $D=\min(0{,}1,10/N)$; para as malhas em
+cosseno testadas, $D=\min(0{,}1,30/N^2)$. Com $N=80$, a solução a $5^\circ$
 converge em 140 iterações.
 
-\textbf{Não convergência.} O cálculo é dado como não convergido se o erro não baixar durante 1000
-iterações seguidas ou se o $\alpha_{eff}$ de alguma secção sair da gama da tabela 2D. Isto só
-acontece depois da perda. Quando $c_l$ diminui com $\alpha$, uma secção que perde circulação fica com
-menos \emph{downwash}, logo com maior $\alpha_{eff}$ e ainda menos $c_l$, e a iteração deixa de
-convergir. Nessa zona o escoamento real já está descolado e não é estacionário, por isso também deixa
-de fazer sentido tratar cada secção como um perfil 2D isolado.
+\textbf{Não convergência.} O cálculo termina sem convergência por estagnação do erro (mais de 1000 iterações
+sem melhoria relativa de 0,1\%), saída da gama das curvas 2D, circulação excessiva ou não finita,
+ou limite de iterações. Uma relaxação demasiado elevada também pode causar instabilidade puramente
+numérica. Perto da perda, o declive negativo de $c_l(\alpha_{eff})$ pode favorecer a instabilidade:
+uma redução local de circulação pode reduzir o \emph{downwash}, aumentar $\alpha_{eff}$ e reduzir
+novamente $c_l$. A não convergência não demonstra por si só perda física; nessa região as hipóteses
+de secções 2D independentes e esteira plana tornam-se menos adequadas. Nos varrimentos, usa-se a
+circulação convergida anterior como estimativa inicial, ou a elíptica após uma falha.
 
 \subsection*{Verificação do código}
 
@@ -74,8 +77,8 @@ asa elíptica e com a solução de Glauert em série de Fourier~\cite{anderson} 
 diferenças em $C_L$ abaixo de \SI{0.3}{\percent}. A solução também sai simétrica,
 $\Gamma(y)=\Gamma(-y)$, sem isso ser imposto.
 
-O estudo de convergência a $5^\circ$ está na Figura~\ref{fig:convergencia}. Ao aumentar $N$, $C_L$ e
-$C_{D_i}$ aproximam-se do valor final por baixo. Tomando $N=320$ como referência, $N=80$ foi o menor
+O estudo de convergência a $5^\circ$ está na Figura~\ref{fig:convergencia}. Para fatias uniformes, ao aumentar $N$, $C_L$ e
+$C_{D_i}$ aproximam-se do valor de referência por baixo. Tomando $N=320$ como referência, $N=80$ foi o menor
 número de fatias com erro abaixo de \SI{0.1}{\percent} em $C_L$ ($-0{,}095$~\%) e de
 \SI{0.5}{\percent} em $C_{D_i}$ ($-0{,}29$~\%), com 140 iterações (contra 463 para $N=320$).
 

@@ -32,7 +32,7 @@ $C_L$ cresce mais devagar do que $c_l$. Para uma asa elíptica a teoria dá
 $C_{L\alpha}=a_0/(1+a_0/\pi\Lambda)=\ResQty{2}{\ResEllipticSlope}{rad^{-1}}$, muito perto do valor obtido, o que mostra
 que esta asa não anda longe do caso elíptico.
 
-O ângulo de sustentação nula é o mesmo na asa e no perfil ($\ResQty{2}{\ResAsaAlphaZero}{\degree}$). Faz sentido, porque sem
+O ângulo de sustentação nula coincide, à precisão apresentada, na asa e no perfil ($\ResQty{2}{\ResAsaAlphaZero}{\degree}$). Faz sentido, porque sem
 torção e com o mesmo perfil em toda a asa, a $\alpha_{L0}$ todas as secções têm $c_l=0$, não há
 circulação e portanto também não há \emph{downwash}. O $C_{L,max}$ da asa ($\ResNum{3}{\ResAsaCLmax}$ a $\ResQty{1}{\ResAsaAlphaCLmax}{\degree}$)
 é ligeiramente menor do que o do perfil ($\ResNum{3}{\ResPerfilCLmax}$ a $\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$) e aparece a um ângulo maior. O ângulo
@@ -44,7 +44,7 @@ linha a $c/4$ não tem flecha, a sustentação das secções não dá momento em
 asa resulta só do $c_{m,c/4}$ de cada secção, pesado por $c^2$. A curva aparece um pouco esticada em
 $\alpha$, também por causa do \emph{downwash}, e não chega à queda que o perfil tem depois dos
 $18^\circ$ porque aí o método já não converge. Os valores são pequenos, abaixo de 0,04 em módulo,
-devido ao \emph{reflex} do perfil.
+compatíveis com o pequeno momento do perfil reflexo utilizado.
 
 \begin{figure}[H]
 \centering
@@ -78,8 +78,8 @@ com $C_L^2$. A $5^\circ$ temos $C_{D_i}=\ResNum{4}{\ResWingCDiFive}$, \ResQty{0}
 comparando com $C_L^2/\pi\Lambda$ obtém-se $e\approx\ResNum{2}{\ResWingSpanEfficiency}$. A polar (Figura~\ref{fig:curvas_polar})
 é aproximadamente parabólica até perto da perda, onde $C_{D_0}$ dispara. A eficiência máxima da asa
 é $E_{max}=\ResNum{1}{\ResAsaEmax}$, a $\ResQty{2}{\ResAsaAlphaEmax}{\degree}$ e $C_L=\ResNum{2}{\ResAsaCLEmax}$ (Figura~\ref{fig:curvas_E}), bastante abaixo dos
-$\ResNum{1}{\ResPerfilEmax}$ do perfil, e acontece a um $C_L$ mais baixo. A diferença vem quase toda da resistência
-induzida, que penaliza mais os $C_L$ altos.
+$\ResNum{1}{\ResPerfilEmax}$ do perfil, e acontece a um $C_L$ mais baixo. A resistência induzida penaliza sobretudo os $C_L$ altos, reduzindo a eficiência e deslocando
+o seu máximo para um coeficiente de sustentação inferior.
 
 \begin{table}[H]
 \centering
@@ -104,18 +104,19 @@ Na Figura~\ref{fig:distribuicoes} vê-se que o $c_l$ não é constante ao longo 
 circulação tem uma forma parecida com a elíptica, mas como a corda diminui para a ponta, o $c_l$
 local aumenta para fora. A $5^\circ$ vai de $\ResNum{3}{\ResSpanCLRoot}$ na raiz até um máximo de $\ResNum{3}{\ResSpanCLmax}$ em
 $2y/b\approx\ResNum{2}{\ResSpanEtaMax}$, e depois cai junto à ponta, onde o $\alpha_i$ é muito maior ($\ResQty{1}{\ResSpanAlphaTip}{\degree}$ na
-última fatia, contra $\ResQty{1}{\ResSpanAlphaAtMax}{\degree}$ a meio da semiasa) por causa do vórtice de ponta. Há também um pico
-de $\alpha_i$ na raiz, que atribuímos à mudança de inclinação dos bordos no ponto onde as duas
-semiasas trapezoidais se juntam.
+última fatia, contra $\ResQty{1}{\ResSpanAlphaAtMax}{\degree}$ a meio da semiasa) devido à variação de circulação e à influência da esteira junto à ponta. Há também um pico
+de $\alpha_i$ na raiz, compatível com a mudança de declive da distribuição de corda entre as
+semiasas; a sua amplitude pode depender da discretização.
 
-A perda começa onde o $c_l$ local é maior, porque é aí que $\alpha_{eff}$ chega primeiro aos
-$\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$ do $c_{l,max}$ do perfil. Isso acontece a $\alpha=\ResQty{2}{\ResStallAlpha}{\degree}$, na secção
-$y=\ResQty{2}{\ResStallY}{m}$ ($2y/b\approx\ResNum{2}{\ResStallEta}$), pouco antes do início dos ailerons ($2y/b=0{,}64$). Não é o
-ideal, porque uma perda nesta zona pode tirar eficácia aos ailerons, e é por isso que as asas reais
-costumam ter torção negativa (\emph{washout}), que aqui não foi considerada. Aumentando $\alpha$, a
+O início da perda é identificado quando $\alpha_{eff}$ de uma secção atinge primeiro os
+$\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$ do $c_{l,max}$ do perfil. Isso acontece a $\alpha=\ResQty{2}{\ResStallAlpha}{\degree}$, nas secções simétricas
+$|y|=\ResQty{2}{\ResStallY}{m}$ ($2y/b\approx\ResNum{2}{\ResStallEta}$), pouco antes do início dos ailerons ($2y/b=0{,}64$). Não é o
+ideal, porque uma perda nesta zona pode reduzir a eficácia dos ailerons. A torção negativa (\emph{washout}) é uma forma de
+favorecer o início da perda na raiz, mas não foi considerada neste modelo. Aumentando $\alpha$, a
 zona em perda alarga-se para a raiz, e a $\ResQty{1}{\ResSpanAlphaMax}{\degree}$ o $c_l$ está praticamente no máximo entre
 $2y/b\approx0{,}2$ e $0{,}6$. A partir de $\ResQty{2}{\ResFailAlpha}{\degree}$ o método deixa de convergir, pelas razões
-explicadas no Procedimento.
+explicadas no Procedimento. Estes limites referem-se ao varrimento fino de $0{,}25^\circ$ e ao
+critério de perda do perfil 2D, não a uma previsão experimental da perda da asa.
 
 \subsection*{Distribuição de pressões sobre a asa}
 
@@ -170,7 +171,9 @@ bordo de ataque são menos pronunciados. Importa considerar que, devido à discr
 do perfil, os pontos de controlo dos painéis não coincidem necessariamente com o ponto
 de estagnação.
 
-Os mapas apresentam simetria relativamente à raiz da asa, de acordo com a simetria
+Os coeficientes de pressão resultam de um método de painéis 2D invíscido aplicado aos ângulos
+efetivos da linha sustentadora. Não resolvem diretamente efeitos viscosos nem escoamento transversal
+ou tridimensional junto às pontas. Os mapas apresentam simetria relativamente à raiz da asa, de acordo com a simetria
 geométrica e as condições de escoamento consideradas, sem deflexão dos ailerons.
 As distribuições observadas são consistentes com as curvas da Figura~\ref{fig:cp_seccoes}.
 
