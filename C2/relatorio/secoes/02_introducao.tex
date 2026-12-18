@@ -1,11 +1,33 @@
 \section*{Introdução}
 
-O presente caso de estudo dá continuidade ao estudo do Cirrus SR22 realizado no C1, adotando o
-perfil Roncz/Marske-7 como substituto do perfil original~\cite{uiuc}. O estudo da asa é realizado
-com a teoria da linha sustentadora de Prandtl na versão não linear.
+O avião estudado é o Cirrus SR22, um monomotor ligeiro de asa baixa, cujo perfil foi analisado no
+caso C1. Neste caso o objetivo é passar do perfil para a asa finita. Para isso usou-se a teoria da
+linha sustentadora não linear~\cite{anderson,sivells}, que dá a distribuição de sustentação ao longo
+da envergadura e as curvas aerodinâmicas da asa, que depois se comparam com as do perfil 2D. Além
+disso, analisou-se a distribuição de pressões, a influência do alongamento e o efeito da deflexão
+assimétrica dos ailerons.
 
-As condições de referência usadas nos cálculos são $V_\infty=\SI{95}{m/s}$,
-$\rho_\infty=\SI{0.957}{kg/m^3}$ e $\nu=\SI{1.789e-5}{m^2/s}$, com
-$Re=5{,}3\times10^6$ para a corda de referência de \SI{1}{m} das simulações CFD.
-A densidade corresponde à hipótese de atmosfera ISA a \SI{2500}{m}.
-\tbd{Confirmar a altitude assumida e a ligação à velocidade de referência do C1.}
+As condições de voo estão na Tabela~\ref{tab:voo}. A velocidade é a de cruzeiro usada no C1,
+$\SI{340}{km/h}$~\cite{airplaneslist}, arredondada para $\SI{95}{m/s}$ nas simulações CFD. Como não
+encontrámos a altitude de cruzeiro nas fontes do C1, admitiu-se $h\approx\SI{2500}{m}$ na atmosfera
+padrão, que é a altitude a que corresponde a viscosidade cinemática usada no CFD,
+$\nu=\SI{1.789e-5}{m^2/s}$~\cite{anderson}. Com $M_\infty=0{,}29$ o escoamento pode ser tratado como
+incompressível.
+
+\begin{table}[H]
+  \centering
+  \caption{Condições de voo de referência (atmosfera padrão a $h=\SI{2500}{m}$).}
+  \label{tab:voo}
+  \begin{tabular}{lcc}
+    \toprule
+    Grandeza & Símbolo & Valor \\
+    \midrule
+    Velocidade de cruzeiro & $V_\infty$ & \SI{95}{m/s} \\
+    Altitude (hipótese) & $h$ & \SI{2500}{m} \\
+    Temperatura / densidade & $T_\infty$ / $\rho_\infty$ & \SI{271.9}{K} / \SI{0.957}{kg/m^3} \\
+    Viscosidade cinemática & $\nu_\infty$ & \SI{1.789e-5}{m^2/s} \\
+    Número de Mach & $M_\infty$ & \num{0.29} \\
+    Número de Reynolds (MAC $=\SI{1.21}{m}$ / 1 m de corda) & $Re=V_\infty c/\nu_\infty$ & \num{6.4e6} / \num{5.3e6} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

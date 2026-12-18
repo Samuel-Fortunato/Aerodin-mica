@@ -2,27 +2,86 @@
 
 \subsection*{Implementação do método}
 
+Na teoria da linha sustentadora~\cite{anderson,katz} a asa é substituída por um vórtice ligado
+$\Gamma(y)$ colocado sobre a linha a $c/4$. Sempre que $\Gamma$ varia ao longo da envergadura é
+largado um vórtice livre, e estes vórtices induzem na asa uma velocidade para baixo
+(\emph{downwash}) que diminui o ângulo de ataque visto por cada secção. As hipóteses são as do
+modelo: escoamento incompressível, alongamento elevado, esteira plana, $\alpha_i$ pequeno e cada
+secção a comportar-se como um perfil 2D no seu ângulo efetivo. Na versão não linear~\cite{sivells} o
+$c_l$ de cada secção é lido na curva 2D real, que já inclui a viscosidade e a perda, e por isso o
+problema tem de ser resolvido de forma iterativa. O solver foi escrito em MATLAB, resolve a asa
+completa sem impor simetria e segue o diagrama da Figura~\ref{fig:diagrama}.
+
 \begin{figure}[H]
 \centering
 \input{figuras/diagrama_llt}
-\caption{Diagrama de blocos do solver da linha sustentadora não linear (\texttt{solveLLT.m} e
-\texttt{wingCoefficients.m}). Entre parênteses, as equações dos slides do Tópico 5. A seta da
-esquerda é o ciclo iterativo e a caixa a tracejado é a saída sem convergência.}
+\caption{Diagrama de blocos do solver da linha sustentadora não linear. Entre parênteses, as equações
+correspondentes nos apontamentos do Tópico 5. A seta da esquerda é o ciclo iterativo e a caixa a
+tracejado é a saída sem convergência.}
 \label{fig:diagrama}
 \end{figure}
 
-A configuração usada no solver considera $N=80$ fatias uniformes, pontos de controlo no
-interior das fatias, fator de relaxação $D=0{,}1$, tolerância $10^{-8}$ e um máximo de
-50\,000 iterações. A implementação não impõe simetria entre semiasas.
-\tbd{Autores: explicar as etapas e o significado físico e numérico do critério de não convergência.}
+\begin{etapas}[start=0]
+  \item \textbf{Discretização.} A envergadura, de $-b/2$ a $b/2$, é dividida em $N$ fatias iguais,
+    $\Delta y=b/N$, com o ponto de controlo no centro de cada fatia, sobre a linha a $c/4$. Em cada
+    ponto calculam-se a corda $c_n$, a torção $\varepsilon_n$ e a deflexão $\delta_n$, e faz-se a
+    mudança de variável $y=\frac{b}{2}\cos\theta$.
+  \item \textbf{Circulação inicial.} Começa-se com uma distribuição elíptica,
+    $\Gamma(y)=\Gamma_0\sqrt{1-(2y/b)^2}$, com $\Gamma_0=\frac12V_\infty c_r\,c_l(\alpha+\varepsilon_r)$.
+  \item \textbf{Ângulo induzido.} Somando o efeito dos vórtices livres,
+    \begin{equation}
+      \alpha_i(\theta_0)=\frac{1}{2\pi bV_\infty}\int_0^\pi
+      \frac{\frac{\mathrm{d}\Gamma}{\mathrm{d}\theta}(\theta)-\frac{\mathrm{d}\Gamma}{\mathrm{d}\theta}(\theta_0)}
+      {\cos\theta-\cos\theta_0}\,\mathrm{d}\theta .
+    \end{equation}
+    Subtrair $\mathrm{d}\Gamma/\mathrm{d}\theta(\theta_0)$ elimina a singularidade, porque o integral de
+    Glauert de $1/(\cos\theta-\cos\theta_0)$ é nulo, e em $\theta=\theta_0$ o integrando vale
+    $-\Gamma''(\theta_0)/\sin\theta_0$ (L'Hôpital). Juntam-se as pontas com $\Gamma=0$, as derivadas
+    são calculadas por diferenças finitas e o integral pela regra dos trapézios.
+  \item \textbf{Ângulo efetivo.} $\alpha_{eff,n}=\alpha+\varepsilon_n-\alpha_{i,n}$.
+  \item \textbf{Curvas 2D.} Lêem-se $c_{l,n}$, $c_{d,n}$ e $c_{m,n}$ nas tabelas do CFD em
+    $(\alpha_{eff,n},\delta_n)$. Fora da gama da tabela não se extrapola e o cálculo pára.
+  \item \textbf{Nova circulação.} Pelo teorema de Kutta--Joukowski, $\Gamma_{calc,n}=\frac12V_\infty
+    c_n c_{l,n}$.
+  \item \textbf{Critério de paragem.} Calcula-se $e=\max|\Gamma_{calc}-\Gamma|/\max|\Gamma|$. Se
+    $e<10^{-8}$ a solução convergiu; senão, faz-se a relaxação
+    $\Gamma\leftarrow(1-D)\,\Gamma+D\,\Gamma_{calc}$ e volta-se ao passo 2.
+  \item \textbf{Pós-processamento.} Por unidade de envergadura, $l=\rho_\infty V_\infty\Gamma$,
+    $d_i=l\sin\alpha_i$ (a sustentação local fica inclinada de $\alpha_i$ em relação ao vento
+    não perturbado), $d_0=q_\infty c\,c_d$ e $m=q_\infty c^2c_{m,c/4}$. Integrando pela regra dos
+    trapézios, com $l=d=m=0$ nas pontas, obtêm-se $C_L=L/(q_\infty S)$, $C_{D_i}$, $C_{D_0}$,
+    $C_{M,c/4}=M/(q_\infty S\bar c)$, $E=L/D$ e $C_l$.
+\end{etapas}
+
+\textbf{Parâmetros numéricos.} Usaram-se $N=80$ fatias iguais, tolerância $10^{-8}$, no máximo
+$5\times10^4$ iterações e fator de relaxação $D=0{,}1$. Com mais fatias foi preciso baixar $D$ para a
+iteração não divergir, e por isso para $N>100$ usa-se $D=10/N$. Com $N=80$, a solução a $5^\circ$
+converge em 140 iterações.
+
+\textbf{Não convergência.} O cálculo é dado como não convergido se o erro não baixar durante 1000
+iterações seguidas ou se o $\alpha_{eff}$ de alguma secção sair da gama da tabela 2D. Isto só
+acontece depois da perda. Quando $c_l$ diminui com $\alpha$, uma secção que perde circulação fica com
+menos \emph{downwash}, logo com maior $\alpha_{eff}$ e ainda menos $c_l$, e a iteração deixa de
+convergir. Nessa zona o escoamento real já está descolado e não é estacionário, por isso também deixa
+de fazer sentido tratar cada secção como um perfil 2D isolado.
 
 \subsection*{Verificação do código}
 
+Para verificar o código começou-se pelo exemplo dos apontamentos (asa do CASA C-212, $N=8$,
+$\alpha=2^\circ$). O $\alpha_i$ da primeira iteração é igual ao dos slides, a solução converge em 44
+iterações e dá $C_L=0{,}287$. Com uma curva 2D linear, os resultados coincidem com a solução exata da
+asa elíptica e com a solução de Glauert em série de Fourier~\cite{anderson} para a asa do SR22, com
+diferenças em $C_L$ abaixo de \SI{0.3}{\percent}. A solução também sai simétrica,
+$\Gamma(y)=\Gamma(-y)$, sem isso ser imposto.
+
+O estudo de convergência a $5^\circ$ está na Figura~\ref{fig:convergencia}. Ao aumentar $N$, $C_L$ e
+$C_{D_i}$ aproximam-se do valor final por baixo. Tomando $N=320$ como referência, $N=80$ foi o menor
+número de fatias com erro abaixo de \SI{0.1}{\percent} em $C_L$ ($-0{,}095$~\%) e de
+\SI{0.5}{\percent} em $C_{D_i}$ ($-0{,}29$~\%), com 140 iterações (contra 463 para $N=320$).
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../Solver/figures/convergencia_N.pdf}
-\caption{Estudo de convergência de $C_L$ e $C_{D_i}$ com $N$, para $\alpha=5^\circ$.}
-\label{fig:conv_N}
+\includegraphics[width=0.9\linewidth]{../Solver/figures/convergencia_N.pdf}
+\caption{Estudo de convergência de $C_L$ e $C_{D_i}$ com o número de fatias $N$, a $\alpha=5^\circ$.}
+\label{fig:convergencia}
 \end{figure}
-
-\tbd{Autores: justificar o valor de $N$ escolhido com base no estudo.}

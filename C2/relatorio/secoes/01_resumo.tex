@@ -1,3 +1,16 @@
 \tituloResumo
 
-\tbd{Autores: resumo até 250 palavras, com procedimento, parâmetros característicos e principais resultados de alongamento e ailerons.}
+Neste trabalho estudou-se a asa do Cirrus SR22 com a teoria da linha sustentadora de Prandtl, na
+versão não linear dada nas aulas, resolvida de forma iterativa. A geometria foi tirada do modelo CAD
+feito pelo grupo (asa trapezoidal sem torção, com $\Lambda=10{,}12$ e $\lambda=0{,}45$) e as curvas 2D
+do perfil Roncz/Marske-7 vêm de simulações CFD feitas com o setup do C1, entre $-10^\circ$ e
+$20^\circ$, a $V_\infty=\SI{95}{m/s}$. O código foi verificado com o exemplo dos slides e com a asa
+elíptica, e usaram-se $N=80$ fatias depois de um estudo de convergência. A asa tem um declive
+$C_{L\alpha}=\SI{5.07}{rad^{-1}}$, abaixo dos $\SI{6.14}{rad^{-1}}$ do perfil, o mesmo
+$\alpha_{L0}=-0{,}54^\circ$, $C_{L,max}=1{,}332$ a $17{,}5^\circ$ e $E_{max}=19{,}8$, contra $30{,}0$
+no perfil, sobretudo por causa da resistência induzida. A perda começa a $16{,}75^\circ$, perto de
+$2y/b\approx0{,}59$, um pouco antes dos ailerons, e a partir de $18{,}75^\circ$ o método deixa de
+convergir. Calculou-se ainda a distribuição de $C_p$ a $5^\circ$ com o método dos painéis, o efeito do
+alongamento ($E_{max}$ passa de $14{,}5$ com $\Lambda=4$ para $23{,}3$ com $\Lambda=20$) e o da
+deflexão assimétrica dos ailerons, que dá $C_l=-0{,}0070$ e $-0{,}0181$ para $\delta_a=2^\circ$ e
+$5^\circ$ quase sem alterar $C_L$.

@@ -1,8 +1,34 @@
 \section*{Conclusões}
 
-\tbd{Autores: sintetizar os resultados e discutir vantagens e limitações da teoria da linha sustentadora.}
+O solver da linha sustentadora não linear reproduziu o exemplo dos apontamentos e as soluções da asa
+elíptica e de Glauert, e com $N=80$ fatias os erros de discretização ficam abaixo de
+\SI{0.1}{\percent} em $C_L$ e de \SI{0.5}{\percent} em $C_{D_i}$, o que nos deu confiança para o usar
+no resto do trabalho.
 
-\paragraph{Utilização de IA.}
-Foi utilizado apoio de IA na programação, na organização e correção do código, na
-geometria e interpolação, na geração de figuras e na integração de resultados em LaTeX.
-\tbd{Autores: confirmar a declaração completa com base nos registos de utilização de IA.}
+Comparando a asa com o perfil, as diferenças vêm do \emph{downwash} dos vórtices livres. O declive da
+curva de sustentação baixa de $\SI{6.14}{rad^{-1}}$ para $\SI{5.07}{rad^{-1}}$, o $C_{L,max}$ desce
+ligeiramente e passa para um ângulo maior, e aparece a resistência induzida, que faz a eficiência
+máxima cair de $30{,}0$ para $19{,}8$. O ângulo de sustentação nula não muda porque a asa não tem
+torção. A distribuição de sustentação está perto da elíptica ($e\approx0{,}98$), mas o $c_l$ é máximo
+perto de $2y/b\approx0{,}59$ e é aí que começa a perda, a $16{,}75^\circ$, mesmo antes dos ailerons. A
+partir de $18{,}75^\circ$ o método já não converge.
+
+No estudo do alongamento, $E_{max}$ aumentou de $14{,}5$ para $23{,}3$ entre $\Lambda=4$ e
+$\Lambda=20$, com ganhos cada vez menores. Nos ailerons, a deflexão assimétrica dá um momento de
+rolamento quase proporcional a $\delta_a$, praticamente não altera o $C_L$ e aumenta a resistência
+induzida, com mais resistência do lado da asa que sobe.
+
+O método é rápido e permitiu estudar a geometria, o alongamento e os ailerons com pouco esforço,
+incluindo a perda através das curvas 2D. Tem, no entanto, as limitações do próprio modelo. Só é
+válido para asas com alongamento elevado e pouca flecha, ignora o enrolamento da esteira e os efeitos
+3D nas pontas e nas extremidades dos ailerons, trata a perda secção a secção e deixa de convergir
+depois dela. Os resultados dependem também das curvas 2D, calculadas para um único Reynolds e com um
+perfil que não é exatamente o do SR22.
+
+\subsection*{Declaração de uso de inteligência artificial}
+
+Com autorização do docente, usámos IA (Claude, da Anthropic) neste trabalho: no código (estrutura do
+solver, interpolação das curvas, leitura da geometria, testes e figuras), na conversão dos momentos do
+CFD para $c/4$ e na escrita e interpretação dos resultados do relatório. Revimos todo o conteúdo e
+confirmámos o código com o exemplo dos apontamentos e com soluções analíticas. O registo de cada
+utilização está no ficheiro \texttt{AI\_USAGE.md}, entregue com o código.

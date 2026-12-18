@@ -1,5 +1,8 @@
 \section*{Resultados}
 
+Salvo indicação em contrário, os resultados são para as condições da Tabela~\ref{tab:voo}, com os
+ailerons sem deflexão e $N=80$.
+
 \subsection*{Curvas aerodinâmicas da asa}
 
 \begin{figure}[H]
@@ -21,7 +24,27 @@ CFD sobrepostas. As cruzes vermelhas marcam os ângulos em que o método não co
 \label{fig:curvas_CL_CM}
 \end{figure}
 
-\tbd{análise: efeitos 3D em $C_L(\alpha)$ e $C_{M,c/4}(\alpha)$ face ao perfil 2D da raiz}
+Na Figura~\ref{fig:curvas_CL} e na Tabela~\ref{tab:parametros} vê-se o efeito mais claro da asa
+finita. O declive da asa é $C_{L\alpha}=\SI{5.07}{rad^{-1}}$, cerca de \SI{17}{\percent} abaixo do do
+perfil ($\SI{6.14}{rad^{-1}}$). Isto deve-se ao \emph{downwash}: cada secção está a um ângulo efetivo
+$\alpha_{eff}=\alpha-\alpha_i$ menor do que o geométrico, e como $\alpha_i$ aumenta com a sustentação,
+$C_L$ cresce mais devagar do que $c_l$. Para uma asa elíptica a teoria dá
+$C_{L\alpha}=a_0/(1+a_0/\pi\Lambda)=\SI{5.14}{rad^{-1}}$, muito perto do valor obtido, o que mostra
+que esta asa não anda longe do caso elíptico.
+
+O ângulo de sustentação nula é o mesmo na asa e no perfil ($-0{,}54^\circ$). Faz sentido, porque sem
+torção e com o mesmo perfil em toda a asa, a $\alpha_{L0}$ todas as secções têm $c_l=0$, não há
+circulação e portanto também não há \emph{downwash}. O $C_{L,max}$ da asa ($1{,}332$ a $17{,}5^\circ$)
+é ligeiramente menor do que o do perfil ($1{,}361$ a $15^\circ$) e aparece a um ângulo maior. O ângulo
+é maior por causa do \emph{downwash}, e o máximo é menor porque o $c_l$ não é igual em toda a asa:
+quando as secções mais carregadas chegam ao $c_{l,max}$, as outras ainda estão abaixo.
+
+O $C_{M,c/4}$ da asa (Figura~\ref{fig:curvas_CM}) segue de perto o $c_{m,c/4}$ do perfil. Como a
+linha a $c/4$ não tem flecha, a sustentação das secções não dá momento em torno dela, e o momento da
+asa resulta só do $c_{m,c/4}$ de cada secção, pesado por $c^2$. A curva aparece um pouco esticada em
+$\alpha$, também por causa do \emph{downwash}, e não chega à queda que o perfil tem depois dos
+$18^\circ$ porque aí o método já não converge. Os valores são pequenos, abaixo de 0,04 em módulo,
+devido ao \emph{reflex} do perfil.
 
 \begin{figure}[H]
 \centering
@@ -33,114 +56,194 @@ CFD sobrepostas. As cruzes vermelhas marcam os ângulos em que o método não co
 \end{subfigure}\hfill
 \begin{subfigure}{0.49\linewidth}
   \centering
-  \includegraphics[width=\linewidth]{../Solver/figures/curvas_asa_polar.pdf}
-  \caption{Polar $C_L(C_D)$ da asa.}
-  \label{fig:curvas_polar}
+  \includegraphics[width=\linewidth]{../Solver/figures/curvas_asa_E.pdf}
+  \caption{$E=L/D$ da asa e $c_l/c_d$ do perfil 2D.}
+  \label{fig:curvas_E}
 \end{subfigure}
-\caption{Resistência da asa e polar, entre $-10^\circ$ e $20^\circ$.}
-\label{fig:curvas_CD_polar}
+\caption{Resistência e eficiência aerodinâmica da asa, entre $-10^\circ$ e $20^\circ$.}
+\label{fig:curvas_CD_E}
 \end{figure}
-
-\tbd{análise: contribuições de $C_{D_0}$ e $C_{D_i}$ e forma da polar}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\linewidth]{../Solver/figures/curvas_asa_E.pdf}
-\caption{Eficiência aerodinâmica $E=L/D$ da asa em função de $\alpha$, com $c_l/c_d$ do perfil 2D da
-raiz como referência.}
-\label{fig:curvas_E}
+\includegraphics[width=0.45\linewidth]{../Solver/figures/curvas_asa_polar.pdf}
+\caption{Polar $C_L(C_D)$ da asa.}
+\label{fig:curvas_polar}
 \end{figure}
 
-\tbd{análise: $E(\alpha)$ da asa face ao perfil 2D}
+Na Figura~\ref{fig:curvas_CD} a resistência está separada em $C_{D_0}$, que vem do $c_d$ do perfil
+em $\alpha_{eff}$, e $C_{D_i}$, que é a parte que aparece por a asa ser finita. A sustentação local
+fica inclinada para trás de $\alpha_i$, e como $\alpha_i$ cresce com a sustentação, $C_{D_i}$ cresce
+com $C_L^2$. A $5^\circ$ temos $C_{D_i}=0{,}0079$, \SI{31}{\percent} da resistência total, e
+comparando com $C_L^2/\pi\Lambda$ obtém-se $e\approx0{,}98$. A polar (Figura~\ref{fig:curvas_polar})
+é aproximadamente parabólica até perto da perda, onde $C_{D_0}$ dispara. A eficiência máxima da asa
+é $E_{max}=19{,}8$, a $4{,}25^\circ$ e $C_L=0{,}43$ (Figura~\ref{fig:curvas_E}), bastante abaixo dos
+$30{,}0$ do perfil, e acontece a um $C_L$ mais baixo. A diferença vem quase toda da resistência
+induzida, que penaliza mais os $C_L$ altos.
 
 \begin{table}[H]
 \centering
 \caption{Parâmetros característicos da asa e do perfil 2D da raiz. $C_{L\alpha}$ por ajuste linear
-entre $-4^\circ$ e $8^\circ$, $C_{L,max}$ e $E_{max}$ com um varrimento de $0{,}25^\circ$ à volta do
+entre $-4^\circ$ e $8^\circ$; $C_{L,max}$ e $E_{max}$ com um varrimento de $0{,}25^\circ$ à volta do
 máximo (só pontos convergidos).}
 \label{tab:parametros}
 \input{../Solver/results/parametros.tex}
 \end{table}
 
-\tbd{análise: comparação dos parâmetros da asa com os do perfil 2D (efeitos 3D da asa finita)}
-
+\subsection*{Distribuições ao longo da envergadura e início da perda}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{../Solver/figures/distribuicoes_envergadura.pdf}
-\caption{Distribuições ao longo da envergadura de $c_l(y)$ e $\alpha_i(y)$ nos ângulos de ataque selecionados.}
-\label{fig:spanwise}
+\includegraphics[width=0.82\linewidth]{../Solver/figures/distribuicoes_envergadura.pdf}
+\caption{Distribuição de $c_l(y)$ e de $\alpha_i(y)$ a $\alpha=0^\circ$, $5^\circ$, $10^\circ$ e
+$17{,}5^\circ$ (ângulo de $C_{L,max}$), com o $c_{l,max}$ do perfil 2D.}
+\label{fig:distribuicoes}
 \end{figure}
 
-\tbd{Autores: indicar a secção onde se inicia a perda e explicar as distribuições e o início da perda.}
+Na Figura~\ref{fig:distribuicoes} vê-se que o $c_l$ não é constante ao longo da envergadura. A
+circulação tem uma forma parecida com a elíptica, mas como a corda diminui para a ponta, o $c_l$
+local aumenta para fora. A $5^\circ$ vai de $0{,}475$ na raiz até um máximo de $0{,}524$ em
+$2y/b\approx0{,}59$, e depois cai junto à ponta, onde o $\alpha_i$ é muito maior ($3{,}1^\circ$ na
+última fatia, contra $0{,}7^\circ$ a meio da semiasa) por causa do vórtice de ponta. Há também um pico
+de $\alpha_i$ na raiz, que atribuímos à mudança de inclinação dos bordos no ponto onde as duas
+semiasas trapezoidais se juntam.
+
+A perda começa onde o $c_l$ local é maior, porque é aí que $\alpha_{eff}$ chega primeiro aos
+$15^\circ$ do $c_{l,max}$ do perfil. Isso acontece a $\alpha=16{,}75^\circ$, na secção
+$y=\SI{3.43}{m}$ ($2y/b\approx0{,}59$), pouco antes do início dos ailerons ($2y/b=0{,}64$). Não é o
+ideal, porque uma perda nesta zona pode tirar eficácia aos ailerons, e é por isso que as asas reais
+costumam ter torção negativa (\emph{washout}), que aqui não foi considerada. Aumentando $\alpha$, a
+zona em perda alarga-se para a raiz, e a $17{,}5^\circ$ o $c_l$ está praticamente no máximo entre
+$2y/b\approx0{,}2$ e $0{,}6$. A partir de $18{,}75^\circ$ o método deixa de convergir, pelas razões
+explicadas no Procedimento.
 
 \subsection*{Distribuição de pressões sobre a asa}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\linewidth]{../Solver/figures/pressoes_Cp_seccoes.pdf}
+\includegraphics[width=0.62\linewidth]{../Solver/figures/pressoes_Cp_seccoes.pdf}
 \caption{Distribuição de $C_p(x/c)$ na raiz, a \SI{50}{\percent} e a \SI{90}{\percent} da
 semienvergadura, para $\alpha=5^\circ$, calculada com o método dos painéis do C1 ($N=260$) no ângulo
 efetivo $\alpha_{eff}(y)$ de cada secção.}
 \label{fig:cp_seccoes}
 \end{figure}
 
-\tbd{análise: diferenças de $C_p$ entre as três secções}
+A Figura~\ref{fig:cp_seccoes} mostra o $C_p$ em três secções a $5^\circ$, calculado com o método dos
+painéis do C1 no $\alpha_{eff}$ de cada uma. Como o perfil é o mesmo, a forma das curvas é igual à do
+C1: pico de sucção perto do bordo de ataque, um patamar até $x/c\approx0{,}55$, recompressão e o
+cruzamento das curvas do extradorso e do intradorso junto ao bordo de fuga, por causa do
+\emph{reflex}. O que muda é a intensidade, que acompanha o ângulo efetivo. A meio da semiasa
+$\alpha_{eff}=4{,}29^\circ$ e a sucção é maior; na raiz ($3{,}83^\circ$) é um pouco menor, e a
+\SI{90}{\percent} da semiasa ($3{,}63^\circ$) é a mais baixa, por causa do vórtice de ponta. No mapa
+da Figura~\ref{fig:cp_mapa} vê-se o mesmo na asa inteira, com a sucção concentrada ao longo do bordo
+de ataque e a diminuir para a ponta. Convém notar que estas pressões são invíscidas e não incluem a
+camada limite nem a perda.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../Solver/figures/pressoes_mapa.pdf}
-\caption{Mapa de $C_p$ sobre a forma em planta no extradorso e no intradorso, para $\alpha=5^\circ$,
-construído com todas as secções da semiasa direita e espelhado para a esquerda (solução simétrica com
-os ailerons sem deflexão).}
+\includegraphics[width=0.9\linewidth]{../Solver/figures/pressoes_mapa.pdf}
+\caption{Mapa de $C_p$ sobre a forma em planta, no extradorso e no intradorso, para $\alpha=5^\circ$,
+construído com todas as secções da semiasa direita e espelhado para a esquerda (solução simétrica).}
 \label{fig:cp_mapa}
 \end{figure}
 
-\tbd{análise: distribuição de pressões ao longo da envergadura no mapa}
-
 \subsection*{Influência do alongamento na eficiência aerodinâmica}
 
+Para estudar o alongamento manteve-se $S$, $\lambda$ e o perfil, com $b=\sqrt{\Lambda S}$ e
+$c_r=2S/(b(1+\lambda))$, e usou-se a mesma curva 2D em todos os casos, apesar de o Reynolds mudar
+com a corda. Os resultados estão na Tabela~\ref{tab:alongamento} e na Figura~\ref{fig:alongamento}.
+
+\begin{table}[H]
+  \centering
+  \caption{Eficiência máxima em função do alongamento (varrimento com passo de $1^\circ$).}
+  \label{tab:alongamento}
+  \begin{tabular}{lccccccc}
+    \toprule
+    $\Lambda$ & 4 & 6 & 8 & 10,12 (SR22) & 12 & 16 & 20 \\
+    \midrule
+    $b$ [m] & 7,34 & 8,99 & 10,38 & 11,67 & 12,71 & 14,68 & 16,41 \\
+    $E_{max}$ & 14,5 & 16,9 & 18,5 & 19,8 & 20,7 & 22,2 & 23,3 \\
+    $\alpha$ de $E_{max}$ [$^\circ$] & 4 & 4 & 4 & 4 & 4 & 5 & 5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.49\linewidth]{../Solver/figures/aspect_ratio/AR_polar.pdf}\hfill
-\includegraphics[width=0.49\linewidth]{../Solver/figures/aspect_ratio/AR_efficiency.pdf}
-\caption{Polares e eficiência aerodinâmica para os alongamentos estudados.}
-\label{fig:AR_curves}
+\begin{subfigure}{0.32\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/aspect_ratio/AR_polar.pdf}
+  \caption{Polares $C_L(C_D)$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/aspect_ratio/AR_efficiency.pdf}
+  \caption{$E(\alpha)$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/aspect_ratio/AR_efficiency_max.pdf}
+  \caption{$E_{max}(\Lambda)$.}
+\end{subfigure}
+\caption{Influência do alongamento, com $S$, $\lambda$ e o perfil constantes.}
+\label{fig:alongamento}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.6\linewidth]{../Solver/figures/aspect_ratio/AR_efficiency_max.pdf}
-\caption{Eficiência máxima em função do alongamento.}
-\label{fig:AR_emax}
-\end{figure}
-
-\tbd{Autores: interpretar a influência do alongamento.}
+A eficiência máxima aumenta com o alongamento, de $14{,}5$ para $\Lambda=4$ até $23{,}3$ para
+$\Lambda=20$. Com a mesma área, uma asa mais alongada tem menos resistência induzida para a mesma
+sustentação, já que $C_{D_i}\approx C_L^2/(\pi e\Lambda)$, e por isso as polares ficam mais verticais
+e as curvas $E(\alpha)$ sobem. O ganho é cada vez menor: passar de $\Lambda=4$ para $8$ aumenta
+$E_{max}$ em 4,0, enquanto passar de $16$ para $20$ só aumenta 1,1, porque a resistência do perfil
+não depende do alongamento e vai passando a ser a parte maior. Na prática há também limites de peso e
+estruturais, que não entram nesta análise.
 
 \subsection*{Deflexão assimétrica dos ailerons}
 
-
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.49\linewidth]{../Solver/figures/ailerons/aileron_lift_span.pdf}\hfill
-\includegraphics[width=0.49\linewidth]{../Solver/figures/ailerons/aileron_drag_span.pdf}
-\caption{Distribuições de sustentação e resistência por unidade de envergadura para $\delta_a=0^\circ,2^\circ,5^\circ$, com $\alpha=5^\circ$.}
-\label{fig:aileron_span}
+\begin{subfigure}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/ailerons/aileron_lift_span.pdf}
+  \caption{$c_l(y)$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../Solver/figures/ailerons/aileron_drag_span.pdf}
+  \caption{$d(y)$.}
+\end{subfigure}
+\caption{Distribuições ao longo da envergadura com deflexão assimétrica dos ailerons ($+\delta_a$ à
+direita, $-\delta_a$ à esquerda), a $\alpha=5^\circ$.}
+\label{fig:ailerons_span}
 \end{figure}
+
 \begin{table}[H]
-\centering
-\caption{Coeficientes da asa para deflexão assimétrica dos ailerons, a $\alpha=5^\circ$.}
-\label{tab:aileron_coeff}
-\begin{tabular}{ccccc}
-\toprule
-$\delta_a$ [\si{\degree}] & $C_L$ & $C_D$ & $C_{D_i}$ & $C_l$ \\
-\midrule
-0 & \num{0.49652} & \num{0.02520} & \num{0.00790} & \num{0.00000} \\
-2 & \num{0.49660} & \num{0.02534} & \num{0.00801} & \num{-0.00696} \\
-5 & \num{0.49560} & \num{0.02609} & \num{0.00861} & \num{-0.01805} \\
-\bottomrule
-\end{tabular}
+  \centering
+  \caption{Coeficientes da asa com deflexão assimétrica dos ailerons, a $\alpha=5^\circ$, com
+  $C_l=-\frac{1}{q_\infty Sb}\int_{-b/2}^{b/2}l(y)\,y\,\mathrm{d}y$.}
+  \label{tab:ailerons}
+  \begin{tabular}{lcccc}
+    \toprule
+    $\delta_a$ & $C_L$ & $C_D$ & $C_{D_i}$ & $C_l$ \\
+    \midrule
+    $0^\circ$ & 0,4965 & 0,02520 & 0,00790 & 0 \\
+    $2^\circ$ & 0,4966 & 0,02534 & 0,00801 & $-0{,}00696$ \\
+    $5^\circ$ & 0,4956 & 0,02609 & 0,00861 & $-0{,}01805$ \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
-\tbd{Autores: explicar a alteração das distribuições, a variação de $C_L$ e o momento de balanço.}
+Com o aileron direito para baixo ($+\delta_a$), as secções desse aileron passam a ter mais
+sustentação e as do esquerdo menos (Figura~\ref{fig:ailerons_span}), o que dá um momento de
+rolamento $C_l<0$, ou seja, o avião rola para a esquerda. Pela Tabela~\ref{tab:ailerons}, $C_l$ é
+aproximadamente proporcional a $\delta_a$ (a razão entre $5^\circ$ e $2^\circ$ é $2{,}6$). A
+alteração não fica limitada aos ailerons. Nas extremidades de cada aileron a circulação muda
+depressa e são largados vórtices livres mais intensos, que mudam o $\alpha_i$ no resto da asa. No
+aileron descido o $\alpha_i$ aumenta cerca de $1{,}2^\circ$ a $1{,}6^\circ$ (para $\delta_a=5^\circ$),
+o que tira parte do ganho de $c_l$, enquanto nas secções ao lado o $c_l$ também sobe um pouco. Na
+semiasa esquerda passa-se o contrário.
+
+O $C_L$ quase não muda, porque o que se ganha de um lado perde-se do outro; a pequena descida a
+$5^\circ$ vem de a curva 2D não ser exatamente linear. Já o $C_{D_i}$ aumenta, $0{,}00011$ a $2^\circ$
+e $0{,}00071$ a $5^\circ$, mais ou menos com $\delta_a^2$. Na distribuição $d(y)$, a resistência sobe
+bastante no aileron descido e desce no aileron subido. A semiasa que sobe fica assim com mais
+resistência, o que puxa o nariz para o lado contrário ao do rolamento (guinada adversa).

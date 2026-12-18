@@ -1,21 +1,18 @@
 \section*{Modelização da asa}
 
-Nesta secção deve definir-se de forma completa o problema a resolver, isto é, todos os dados de
-entrada necessários para aplicar o método.
-
 \subsection*{Geometria da asa}
 
-A Tabela~\ref{tab:asa_sr22} reúne os parâmetros geométricos da asa do Cirrus SR22 utilizados como
-dados de entrada do método. A envergadura e a superfície alar são as do certificado de
-tipo~\cite{easa_tcds}; o alongamento e a corda média obtêm-se a partir delas pelas
-definições $\Lambda=b^{2}/S$ e $\bar{c}=S/b$. As cordas na raiz e na ponta, a flecha, a torção e as dimensões dos ailerons foram
-obtidas a partir do modelo CAD do grupo (configuração \texttt{Torsao\_0}).
-\tbd{Confirmar a origem das cotas dos ailerons no CAD e a referência das três vistas~\cite{blueprint_sr22}.}
-
-Note-se que a corda média $\bar{c}=S/b$ não coincide com a corda média aerodinâmica,
-$\mathrm{MAC}=\frac{2}{S}\int_{0}^{b/2}c^{2}\,dy=\SI{1.21}{m}$~\cite{poh_sr22}: numa asa afilada a
-MAC é sempre superior a $S/b$, por dar mais peso às cordas maiores. Neste trabalho usa-se $\bar{c}=S/b$
-como comprimento de referência do coeficiente de momento.
+A Tabela~\ref{tab:asa_sr22} resume a geometria da asa e a Figura~\ref{fig:planta} mostra a forma em
+planta. A envergadura e a área alar foram tiradas do certificado de tipo~\cite{easa_tcds}. O resto foi
+medido no modelo CAD da asa que o grupo fez a partir das três vistas do avião~\cite{blueprint_sr22}; o
+modelo foi exportado para STL e cortado em várias secções ao longo da envergadura. Cada semiasa é
+trapezoidal, com o bordo de ataque a recuar $2{,}2^\circ$ e o bordo de fuga a avançar $6{,}5^\circ$, o
+que deixa a linha a $c/4$ sem flecha. Para confirmar o modelo comparou-se com os dados publicados: a
+área dá $\SI{13.461}{m^2}$ (certificado: $\SI{13.46}{m^2}$) e a corda média aerodinâmica dá
+$\SI{1.210}{m}$, o valor do manual~\cite{poh_sr22}. Como os ailerons estão modelados como peças
+separadas, foi também possível medir onde começam e acabam e a sua corda relativa, que passa de
+$0{,}267$ para $0{,}217$ ao longo do aileron. Para o coeficiente de momento usou-se como corda de
+referência $\bar c=S/b=\SI{1.153}{m}$, que é menor do que a MAC por a asa ser afilada.
 
 \begin{table}[H]
   \centering
@@ -45,34 +42,63 @@ como comprimento de referência do coeficiente de momento.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{../Solver/figures/planta.pdf}
-\caption{Forma em planta da asa do Cirrus SR22 utilizada no cálculo, com a linha a $c/4$ e os ailerons
-(gerada por \texttt{study\_planform.m}).}
+\caption{Forma em planta da asa do Cirrus SR22 utilizada no cálculo, com a linha a $c/4$, a distribuição
+de corda e os ailerons.}
 \label{fig:planta}
 \end{figure}
 
-A asa é modelada sem torção e com o mesmo perfil ao longo da envergadura.
-As curvas 2D de referência provêm do ficheiro \texttt{C2/cfd/summary.csv}, com
-$\alpha$ entre $-10^\circ$ e $20^\circ$ e passo de $1^\circ$.
-O momento do CFD, referido ao bordo de ataque, foi convertido para $c/4$ no código.
+\subsection*{Perfil e curvas aerodinâmicas 2D}
+
+Segundo a base de dados da UIUC~\cite{uiuc}, o SR22 usa um perfil Roncz feito para a Cirrus, cujas
+coordenadas não são públicas. Por isso, tal como no C1, usou-se o Roncz/Marske-7 em toda a
+envergadura. Como o perfil é sempre o mesmo e a asa não tem torção, todas as secções sem aileron
+defletido têm as mesmas curvas 2D.
+
+As curvas $c_l(\alpha)$, $c_d(\alpha)$ e $c_m(\alpha)$ foram calculadas com o setup de CFD do C1
+(OpenFOAM~\cite{openfoam}), entre $-10^\circ$ e $20^\circ$ de grau em grau, para
+$V_\infty=\SI{95}{m/s}$, corda de 1 m e $\nu=\SI{1.789e-5}{m^2/s}$ ($Re=\num{5.3e6}$). Na realidade o
+Reynolds de cada secção depende da corda (de cerca de $\num{3.8e6}$ na ponta a $\num{8.5e6}$ na raiz),
+mas usou-se a mesma curva em toda a asa. Nos ângulos mais extremos ($-10^\circ$ a $-8^\circ$,
+$19^\circ$ e $20^\circ$) as simulações não chegaram a uma solução estacionária, porque o escoamento já
+está descolado, e usou-se a média das últimas iterações.
+
+O CFD dá o momento em relação ao bordo de ataque, que é o ponto em torno do qual o perfil é rodado na
+malha. Para o passar para $c/4$ é preciso ter em conta que, com o perfil rodado de $\alpha$, o $c/4$
+fica em $(x,z)=\tfrac{c}{4}(\cos\alpha,-\sin\alpha)$, o que dá
+\begin{equation}
+  c_{m,c/4} = c_{m,BA} + \tfrac{1}{4}\left(c_l\cos\alpha + c_d\sin\alpha\right).
+  \label{eq:cm_c4}
+\end{equation}
+Depois desta conversão, $c_{m,c/4}$ varia pouco na zona linear (entre $+0{,}016$ e $-0{,}012$), como
+seria de esperar perto do centro aerodinâmico. Entre os pontos da tabela interpolou-se com
+\texttt{pchip}, para não aparecerem oscilações perto do $c_{l,max}$.
 
 \subsection*{Modelização dos ailerons}
-\tbd{Autores: explicar o procedimento e as hipóteses para obter as curvas deflectidas.}
+
+Para os ailerons usou-se a teoria dos perfis delgados~\cite{anderson}. Defletir o aileron de $\delta$
+(positivo com o bordo de fuga para baixo) é o mesmo que somar à linha média um declive
+$\mathrm{d}z/\mathrm{d}x=-\delta$ a partir da charneira, em $x_h=c\,(1-c_a/c)$. Substituindo na
+expressão do ângulo de sustentação nula, com $x=\frac{c}{2}(1-\cos\theta)$,
+\begin{equation}
+  \alpha_{L0}=-\frac{1}{\pi}\int_0^\pi \frac{\mathrm{d}z}{\mathrm{d}x}(\cos\theta-1)\,\mathrm{d}\theta,
+\end{equation}
+obtém-se
+\begin{equation}
+  \Delta\alpha_{L0} = -\tau\,\delta, \qquad
+  \tau = 1-\frac{\theta_h-\sin\theta_h}{\pi}, \qquad \cos\theta_h = 1-\frac{2x_h}{c},
+\end{equation}
+onde $\tau$ é a eficácia do aileron. Com a corda relativa média, $c_a/c=0{,}242$, fica
+$\theta_h=121{,}1^\circ$ e $\tau=0{,}600$. Como a deflexão não muda o declive da curva, as curvas com
+aileron obtiveram-se deslocando as do CFD, $c_l(\alpha,\delta)=c_l(\alpha+\tau\delta,0)$, e da mesma
+forma para $c_d$ e $c_m$ (Figura~\ref{fig:ailerons_cl}). Isto obriga a admitir que o $c_{l,max}$ não
+muda com a deflexão e a ignorar a variação de $c_m$ causada pelo aileron e as perdas de eficácia por
+efeitos viscosos. Como o estudo dos ailerons é feito a $5^\circ$, longe da perda, não esperamos que
+isto pese muito nos resultados.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.68\linewidth]{../Solver/figures/airfoil_ailerons/aileron_CL_2D.pdf}
-\caption{Curvas 2D de sustentação do perfil para $\delta=-5^\circ,-2^\circ,0^\circ,2^\circ,5^\circ$.}
-\label{fig:ailerons_2d}
+\includegraphics[width=0.62\linewidth]{../Solver/figures/airfoil_ailerons/aileron_CL_2D.pdf}
+\caption{Curvas $c_l(\alpha)$ do perfil para $\delta=-5^\circ$, $-2^\circ$, $0^\circ$, $2^\circ$ e
+$5^\circ$, obtidas deslocando a curva do CFD de $\tau\delta$, com $\tau=0{,}600$.}
+\label{fig:ailerons_cl}
 \end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=17cm]{imagens/fig_c2_1.png}
-\caption{Definição geométrica dos ailerons e convenção de deflexão (exemplo).}
-\label{fig:ailerons}
-\end{figure}
-
-A Figura~\ref{fig:ailerons} mostra, para uma asa de exemplo, os parâmetros que definem os ailerons:
-a sua posição em envergadura, entre $y_{a,i}$ e $y_{a,e}$, a corda relativa $c_{a}/c$ (medida a
-partir da charneira até ao bordo de fuga) e a deflexão assimétrica: $+\delta_{a}$ no aileron
-direito (bordo de fuga para baixo) e $-\delta_{a}$ no esquerdo (bordo de fuga para cima).
