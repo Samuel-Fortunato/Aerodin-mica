@@ -2,7 +2,7 @@
 % Apresentação do C2: asa do Cirrus SR22, linha sustentadora não linear.
 % Compilar: latexmk -xelatex main.tex
 % Figuras: ../Solver/figures (geradas por run_all.m). Números: ../Solver/results.
-% Só factos e figuras. As caixas "[explicação: nome]" ficam para quem apresenta.
+% Figuras e resultados do relatório, com sínteses científicas para a apresentação.
 \documentclass[aspectratio=169,11pt]{beamer}
 
 \usepackage{fontspec}
@@ -11,16 +11,8 @@
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,}, group-digits=false}
 \usepackage{booktabs}
-\usepackage{catchfile}
-% tabela de parâmetros do relatório (results/parametros.tex) com o cabeçalho
-% "Perfil 2D da raiz" encurtado para caber no slide
-\ExplSyntaxOn
-\NewDocumentCommand{\tabelaParametros}{m}{
-  \CatchFileDef{\l_tmpa_tl}{#1}{}
-  \tl_replace_once:Nnn \l_tmpa_tl {Perfil~2D~da~raiz} {Perfil~2D}
-  \tl_use:N \l_tmpa_tl
-}
-\ExplSyntaxOff
+% Reutilizar a tabela gerada pelo MATLAB, sem dependências adicionais.
+\newcommand{\tabelaParametros}[1]{\resizebox{\linewidth}{!}{\input{#1}}}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
 
@@ -130,13 +122,14 @@
 \quem{Gonçalo}
 \begin{frame}{Curvas 2D do perfil (CFD)}
   \centering
-  \includegraphics[width=0.9\linewidth]{\fig/cfd_2d.pdf}\par\vspace{0.1cm}
+  \includegraphics[width=0.82\linewidth]{\fig/cfd_2d.pdf}\par\vspace{0.1cm}
   \begin{itemize}\small\setlength{\itemsep}{1pt}
     \item OpenFOAM, Roncz/Marske-7, $\alpha$ de \SI{-10}{\degree} a \SI{20}{\degree} (passo de \SI{1}{\degree}),
       $Re = \num{5.3e6}$ ($c = \SI{1}{m}$).
     \item Momento medido no bordo de ataque e passado para $c/4$:
       $c_{m,c/4} = c_{m,BA} + 0{,}25\,(c_l\cos\alpha + c_d\sin\alpha)$.
-    \item A vermelho, casos que chegaram às 6000 iterações sem convergir.
+    \item A vermelho, casos que atingiram 6000 iterações sem convergência demonstrada.
+      A mesma curva 2D é usada em toda a asa (Reynolds local variável).
   \end{itemize}
 \end{frame}
 
@@ -179,7 +172,7 @@
       \SI{0.29}{\percent} dos valores com $N = 320$.\par\vspace{0.15cm}
       Início da perda: $\alpha = \ResQty{2}{\ResStallAlpha}{\degree}$, em $2y/b = \ResNum{2}{\ResStallEta}$.\par
       Sem convergência a partir de $\alpha = \ResQty{2}{\ResFailAlpha}{\degree}$.\par\vspace{0.25cm}
-      \explicacao[1.2cm]{Shany}
+      Limite de convergência do método, não prova de perda física.
     \end{column}
     \begin{column}{0.52\textwidth}
       \centering
@@ -207,7 +200,7 @@
   \vspace{0.2cm}
   {\small A tracejado, o perfil 2D da raiz (CFD). Cruzes vermelhas: $\alpha$ sem convergência.\par}
   \vspace{0.15cm}
-  \explicacao{Gonçalo}
+  {\small Asa finita: o \emph{downwash} reduz $\alpha_{eff}$, o declive de $C_L$ e a eficiência relativamente ao perfil 2D.}
 \end{frame}
 
 % ---- 7. resistência, polar e eficiência ----------------------------------------------------
@@ -246,7 +239,10 @@
   {\small Método dos painéis do C1 ($N = 260$) em cada secção, no $\alpha_{eff}(y)$ da solução
   convergida.\par}
   \vspace{0.15cm}
-  \explicacao{Samuel}
+  {\small $\alpha_{eff}$ na raiz, a 50\% e a 90\%:
+  \ResQty{2}{\ResCpAlphaRoot}{\degree}, \ResQty{2}{\ResCpAlphaMid}{\degree} e
+  \ResQty{2}{\ResCpAlphaOuter}{\degree}. Maior diferença de pressão a meia semiasa;
+  método de painéis 2D invíscido, sem resolução direta do escoamento de ponta.}
 \end{frame}
 
 % ---- 9. ailerons --------------------------------------------------------------------------------
@@ -295,6 +291,23 @@
   \ResNum{1}{\ResAREmaxTwenty} ($\Lambda = 20$).\par SR22 ($\Lambda = \ResNum{2}{\ResARRef}$): $E_{max} = \ResNum{1}{\ResAREmaxRef}$.\par}
   \vspace{0.1cm}
   \explicacao{Lucka}
+\end{frame}
+
+\quem{}
+\begin{frame}{Conclusões e limites do modelo}
+  \begin{itemize}
+    \item Asa finita: $C_{L\alpha}=\ResQty{2}{\ResAsaCLa}{rad^{-1}}$,
+      $C_{L,max}=\ResNum{3}{\ResAsaCLmax}$ e $E_{max}=\ResNum{1}{\ResAsaEmax}$.
+    \item Aumentar o alongamento reduz a resistência induzida; os ailerons geram
+      momento de rolamento com pequena variação da sustentação total.
+    \item A linha sustentadora permite estudar a asa completa com baixo custo,
+      mas depende das curvas 2D, das hipóteses de esteira plana e da discretização.
+    \item Não convergência e perda física não são equivalentes; o mapa de $C_p$
+      é uma estimativa seccional invíscida.
+  \end{itemize}
+  \vfill
+  {\footnotesize Utilização de Claude e ChatGPT declarada no relatório e no registo AI\_USAGE.md,
+  com autorização do docente.}
 \end{frame}
 
 \end{document}
