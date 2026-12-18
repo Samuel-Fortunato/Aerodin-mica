@@ -29,7 +29,7 @@
 \usepackage{enumitem}
 \usepackage{amsmath}
 \usepackage{microtype}
-\microtypesetup{protrusion=false,expansion=false}
+\microtypesetup{protrusion=true,expansion=true,stretch=10,shrink=10}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 \usepackage{xurl} % quebra de linha em URLs longos na bibliografia
@@ -70,8 +70,13 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \linespread{1.0}
-\hyphenpenalty=9000
-\exhyphenpenalty=9000
+% espaçamento entre palavras mais regular no texto justificado: permite hifenização
+% normal e limita o quanto os espaços à volta de = e + nas equações em linha esticam
+\hyphenpenalty=500
+\exhyphenpenalty=500
+\AtBeginDocument{%
+  \thickmuskip=5mu plus 2mu minus 1mu
+  \medmuskip=4mu plus 1mu minus 2mu}
 \emergencystretch=3em
 \frenchspacing
 
@@ -85,8 +90,8 @@
 \renewcommand{\footrulewidth}{0pt}
 \renewcommand{\headrule}{\vskip-8pt\hbox to\headwidth{\hspace*{-1.02cm}\rule{\dimexpr\headwidth+2.11cm\relax}{0.5pt}\hss}\vskip7.5pt}
 
-% Níveis do documento original (sem numeração de secções).
-\titleformat{\section}{\bfseries\fontsize{20}{23}\selectfont}{}{0pt}{}
+% Secções principais numeradas; subsecções sem número.
+\titleformat{\section}{\bfseries\fontsize{20}{23}\selectfont}{\thesection.}{0.4em}{}
 \titlespacing*{\section}{0pt}{1pt}{1pt}
 \titleformat{\subsection}{\bfseries\fontsize{14}{16}\selectfont}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{1pt}{-3pt}

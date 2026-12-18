@@ -1,4 +1,4 @@
-\section*{Procedimento}
+\section{Procedimento}
 
 \subsection*{Implementação do método}
 
@@ -6,16 +6,16 @@ Na teoria da linha sustentadora~\cite{anderson,katz} a asa é modelada por filam
 ferradura sobrepostos. Os troços ligados à asa ficam sobre a linha a $c/4$ e somam a circulação
 $\Gamma(y)$, responsável pela sustentação. Os troços livres partem de cada ponto onde $\Gamma$ varia
 e estendem-se para jusante até ao infinito. Estes troços livres induzem na asa uma velocidade para
-baixo (\emph{downwash}) que diminui o ângulo de ataque visto por cada secção. As hipóteses são as do
-modelo: escoamento incompressível, alongamento elevado, esteira plana, $\alpha_i$ pequeno e cada
+baixo (\emph{downwash}) que diminui o ângulo de ataque visto por cada secção. As hipóteses do
+modelo são escoamento incompressível, alongamento elevado, esteira plana, $\alpha_i$ pequeno e cada
 secção a comportar-se como um perfil 2D no seu ângulo efetivo. Na versão não linear~\cite{sivells} o
 $c_l$ de cada secção é lido na curva 2D real, que já inclui a viscosidade e a perda, e por isso o
-problema tem de ser resolvido de forma iterativa. O solver foi escrito em MATLAB e segue o diagrama da Figura~\ref{fig:diagrama}.
+problema tem de ser resolvido de forma iterativa. O código foi escrito em MATLAB e segue o diagrama da Figura~\ref{fig:diagrama}.
 
 \begin{figure}[H]
 \centering
 \input{figuras/diagrama_llt}
-\caption{Diagrama de blocos do solver da linha sustentadora não linear. Em cada etapa indica-se a
+\caption{Diagrama de blocos do método da linha sustentadora não linear. Em cada etapa indica-se a
 equação que a define e, entre parênteses, as equações correspondentes nos apontamentos do Tópico 5.
 A seta da esquerda é o ciclo iterativo e a caixa a tracejado é a saída sem convergência.}
 \label{fig:diagrama}
@@ -27,7 +27,10 @@ A seta da esquerda é o ciclo iterativo e a caixa a tracejado é a saída sem co
     ponto calculam-se a corda $c_n$, a torção $\varepsilon_n$ e a deflexão $\delta_n$, e faz-se a
     mudança de variável $y=\frac{b}{2}\cos\theta$.
   \item \textbf{Circulação inicial.} Começa-se com uma distribuição elíptica,
-    $\Gamma(y)=\Gamma_0\sqrt{1-(2y/b)^2}$, com $\Gamma_0=\frac12V_\infty c_r\,c_l(\alpha+\varepsilon_r)$.
+    \begin{equation}
+      \Gamma(y)=\Gamma_0\sqrt{1-(2y/b)^2}, \qquad \text{com} \quad
+      \Gamma_0=\tfrac12V_\infty c_r\,c_l(\alpha+\varepsilon_r).
+    \end{equation}
   \item \textbf{Ângulo induzido.} Somando o efeito dos vórtices livres,
     \begin{equation}
       \alpha_i(\theta_0)=\frac{1}{2\pi bV_\infty}\int_0^\pi
@@ -43,8 +46,8 @@ A seta da esquerda é o ciclo iterativo e a caixa a tracejado é a saída sem co
     $(\alpha_{eff,n},\delta_n)$. Fora da gama da tabela não se extrapola e o cálculo pára.
   \item \textbf{Nova circulação.} Pelo teorema de Kutta--Joukowski, $\Gamma_{calc,n}=\frac12V_\infty
     c_n c_{l,n}$.
-  \item \textbf{Critério de paragem.} Calcula-se $e=\max|\Gamma_{calc}-\Gamma|/\max|\Gamma|$ (equação 5.47 dos apontamentos). Na implementação, impõe-se um limite inferior de $10^{-12}V_\infty$ vezes a média das cordas discretizadas ao denominador, apenas para evitar divisão por zero. Se
-    $e<10^{-8}$ a solução convergiu; senão, faz-se a relaxação
+  \item \textbf{Critério de paragem.} Calcula-se $e=\max|\Gamma_{calc}-\Gamma|/\max|\Gamma|$. Na implementação, impõe-se um limite inferior de $10^{-12}V_\infty$ vezes a média das cordas discretizadas ao denominador, apenas para evitar divisão por zero. Se
+    $e<10^{-8}$ a solução convergiu. Senão, faz-se a relaxação
     $\Gamma\leftarrow(1-D)\,\Gamma+D\,\Gamma_{calc}$ e volta-se ao passo 2.
   \item \textbf{Pós-processamento.} Por unidade de envergadura, $l=\rho_\infty V_\infty\Gamma$,
     $d_i=l\sin\alpha_i$ (a sustentação local fica inclinada de $\alpha_i$ em relação ao vento
@@ -55,16 +58,16 @@ A seta da esquerda é o ciclo iterativo e a caixa a tracejado é a saída sem co
 
 \textbf{Parâmetros numéricos.} Usaram-se $N=80$ fatias iguais, tolerância $10^{-8}$, no máximo
 $5\times10^4$ iterações e fator de relaxação $D=0{,}1$. Com mais fatias foi preciso baixar $D$ para a
-iteração não divergir. Como escolha numérica da implementação (não prescrita nos apontamentos), para malhas uniformes usa-se $D=\min(0{,}1,10/N)$; para as malhas em
-cosseno testadas, $D=\min(0{,}1,30/N^2)$. Com $N=80$, a solução a $5^\circ$
+iteração não divergir. Como escolha numérica da implementação (não prescrita nos apontamentos), para malhas uniformes usa-se $D=\min(0{,}1,10/N)$ e para as malhas em
+cosseno testadas $D=\min(0{,}1,30/N^2)$. Com $N=80$, a solução a $5^\circ$
 converge em 140 iterações.
 
 \textbf{Não convergência.} O cálculo termina sem convergência por estagnação do erro (mais de 1000 iterações
 sem melhoria relativa de 0,1\%), saída da gama das curvas 2D, circulação excessiva ou não finita,
 ou limite de iterações. Uma relaxação demasiado elevada também pode causar instabilidade puramente
-numérica. Perto da perda, o declive negativo de $c_l(\alpha_{eff})$ pode favorecer a instabilidade:
-uma redução local de circulação pode reduzir o \emph{downwash}, aumentar $\alpha_{eff}$ e reduzir
-novamente $c_l$. A não convergência não demonstra por si só perda física; nessa região as hipóteses
+numérica. Perto da perda, o declive negativo de $c_l(\alpha_{eff})$ pode favorecer a instabilidade,
+porque uma redução local de circulação pode reduzir o \emph{downwash}, aumentar $\alpha_{eff}$ e reduzir
+novamente $c_l$. A não convergência não demonstra por si só perda física. Nessa região as hipóteses
 de secções 2D independentes e esteira plana tornam-se menos adequadas. Nos varrimentos, usa-se a
 circulação convergida anterior como estimativa inicial, ou a elíptica após uma falha.
 

@@ -1,16 +1,16 @@
-\section*{Modelação da asa}
+\section{Modelação da asa}
 
 \subsection*{Geometria da asa}
 
 A Tabela~\ref{tab:asa_sr22} resume a geometria da asa e a Figura~\ref{fig:planta} mostra a forma em
 planta. A envergadura e a área alar são as do certificado de tipo~\cite{easa_tcds}. Como as cordas, a
-forma em planta e a posição dos ailerons não vêm publicadas, o grupo modelou a asa em SolidWorks: as
+forma em planta e a posição dos ailerons não vêm publicadas, o grupo modelou a asa em SolidWorks. As
 coordenadas do perfil foram postas à escala das cordas da raiz e da ponta, colocadas nas posições
 correspondentes à envergadura do certificado, e a asa foi gerada por um \emph{loft} entre as duas
 secções, sem torção. Os ailerons foram separados da superfície da asa nas posições medidas na vista
 de cima do avião~\cite{blueprint_sr22}. As cordas e os ailerons usados no cálculo foram depois
 medidos no modelo, exportado para STL e cortado em secções ao longo da envergadura. Como a área e a
-corda média aerodinâmica não foram impostas na construção, servem para verificar o modelo: a área dá
+corda média aerodinâmica não foram impostas na construção, servem para verificar o modelo. A área dá
 $\SI{13.461}{m^2}$, contra $\SI{13.46}{m^2}$ no certificado, e a corda média aerodinâmica dá
 $\SI{1.210}{m}$, igual à do manual de operação~\cite{poh_sr22}. Cada semiasa é trapezoidal, com o
 bordo de ataque a recuar $2{,}2^\circ$ e o bordo de fuga a avançar $6{,}5^\circ$, o que deixa a linha
@@ -63,7 +63,7 @@ As curvas $c_l(\alpha)$, $c_d(\alpha)$ e $c_m(\alpha)$ foram calculadas com o se
 $V_\infty=\SI{95}{m/s}$, corda de 1 m e $\nu=\SI{1.789e-5}{m^2/s}$ ($Re=\num{5.3e6}$). Na realidade o
 Reynolds de cada secção depende da corda (de cerca de $\num{3.8e6}$ na ponta a $\num{8.5e6}$ na raiz),
 mas usou-se a mesma curva em toda a asa. Nos ângulos mais extremos ($-10^\circ$ a $-8^\circ$,
-$19^\circ$ e $20^\circ$) as simulações atingiram o limite de 6000 iterações sem convergência demonstrada; usou-se a média das últimas
+$19^\circ$ e $20^\circ$) as simulações atingiram o limite de 6000 iterações sem convergência demonstrada, e usou-se a média das últimas
 100 amostras. Estes pontos têm maior incerteza, sobretudo nas regiões de possível separação.
 
 O CFD dá o momento em relação ao bordo de ataque, que é o ponto em torno do qual o perfil é rodado na

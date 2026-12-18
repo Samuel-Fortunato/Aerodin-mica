@@ -1,9 +1,17 @@
-\section*{Resultados}
+\section{Resultados}
 
 Salvo indicação em contrário, os resultados são para as condições da Tabela~\ref{tab:voo}, com os
 ailerons sem deflexão e $N=80$.
 
 \subsection*{Curvas aerodinâmicas da asa}
+
+Na Figura~\ref{fig:curvas_CL} e na Tabela~\ref{tab:parametros} vê-se o efeito mais claro da asa
+finita. O declive da asa é $C_{L\alpha}=\ResQty{2}{\ResAsaCLa}{rad^{-1}}$, cerca de \ResQty{0}{\ResSlopeReduction}{\percent} abaixo do do
+perfil ($\ResQty{2}{\ResPerfilCLa}{rad^{-1}}$). Isto deve-se ao \emph{downwash}, porque cada secção está a um ângulo efetivo
+$\alpha_{eff}=\alpha-\alpha_i$ menor do que o geométrico, e como $\alpha_i$ aumenta com a sustentação,
+$C_L$ cresce mais devagar do que $c_l$. Para uma asa elíptica a teoria dá
+$C_{L\alpha}=a_0/(1+a_0/\pi\Lambda)=\ResQty{2}{\ResEllipticSlope}{rad^{-1}}$, muito perto do valor obtido, o que mostra
+que esta asa não anda longe do caso elíptico.
 
 \begin{figure}[H]
 \centering
@@ -24,27 +32,38 @@ CFD sobrepostas. As cruzes vermelhas marcam os ângulos em que o método não co
 \label{fig:curvas_CL_CM}
 \end{figure}
 
-Na Figura~\ref{fig:curvas_CL} e na Tabela~\ref{tab:parametros} vê-se o efeito mais claro da asa
-finita. O declive da asa é $C_{L\alpha}=\ResQty{2}{\ResAsaCLa}{rad^{-1}}$, cerca de \ResQty{0}{\ResSlopeReduction}{\percent} abaixo do do
-perfil ($\ResQty{2}{\ResPerfilCLa}{rad^{-1}}$). Isto deve-se ao \emph{downwash}: cada secção está a um ângulo efetivo
-$\alpha_{eff}=\alpha-\alpha_i$ menor do que o geométrico, e como $\alpha_i$ aumenta com a sustentação,
-$C_L$ cresce mais devagar do que $c_l$. Para uma asa elíptica a teoria dá
-$C_{L\alpha}=a_0/(1+a_0/\pi\Lambda)=\ResQty{2}{\ResEllipticSlope}{rad^{-1}}$, muito perto do valor obtido, o que mostra
-que esta asa não anda longe do caso elíptico.
+\begin{table}[H]
+\centering
+\caption{Parâmetros característicos da asa e do perfil 2D da raiz. $C_{L\alpha}$ por ajuste linear
+entre $-4^\circ$ e $8^\circ$, e $C_{L,max}$ e $E_{max}$ com um varrimento de $0{,}25^\circ$ à volta do
+máximo (só pontos convergidos).}
+\label{tab:parametros}
+\input{../Solver/results/parametros.tex}
+\end{table}
 
 O ângulo de sustentação nula coincide, à precisão apresentada, na asa e no perfil ($\ResQty{2}{\ResAsaAlphaZero}{\degree}$). Faz sentido, porque sem
 torção e com o mesmo perfil em toda a asa, a $\alpha_{L0}$ todas as secções têm $c_l=0$, não há
 circulação e portanto também não há \emph{downwash}. O $C_{L,max}$ da asa ($\ResNum{3}{\ResAsaCLmax}$ a $\ResQty{1}{\ResAsaAlphaCLmax}{\degree}$)
 é ligeiramente menor do que o do perfil ($\ResNum{3}{\ResPerfilCLmax}$ a $\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$) e aparece a um ângulo maior. O ângulo
-é maior por causa do \emph{downwash}, e o máximo é menor porque o $c_l$ não é igual em toda a asa:
-quando as secções mais carregadas chegam ao $c_{l,max}$, as outras ainda estão abaixo.
+é maior por causa do \emph{downwash}, e o máximo é menor porque o $c_l$ não é igual em toda a asa.
+Quando as secções mais carregadas chegam ao $c_{l,max}$, as outras ainda estão abaixo.
 
-O $C_{M,c/4}$ da asa (Figura~\ref{fig:curvas_CM}) segue de perto o $c_{m,c/4}$ do perfil. Como a
-linha a $c/4$ não tem flecha, a sustentação das secções não dá momento em torno dela, e o momento da
-asa resulta só do $c_{m,c/4}$ de cada secção, pesado por $c^2$. A curva aparece um pouco esticada em
+O $C_{M,c/4}$ da asa (Figura~\ref{fig:curvas_CM}) segue de perto o $c_{m,c/4}$ do perfil. A asa não tem flecha, ou seja, a linha a $c/4$ é perpendicular ao escoamento, e por isso a
+sustentação de todas as secções atua sobre o mesmo eixo e não dá momento em torno dele. O
+momento da asa vem então só do $c_{m,c/4}$ de cada secção, pesado por $c^2$. A curva aparece um pouco esticada em
 $\alpha$, também por causa do \emph{downwash}, e não chega à queda que o perfil tem depois dos
 $18^\circ$ porque aí o método já não converge. Os valores são pequenos, abaixo de 0,04 em módulo,
 compatíveis com o pequeno momento do perfil reflexo utilizado.
+
+Na Figura~\ref{fig:curvas_CD} a resistência está separada em $C_{D_0}$, que vem do $c_d$ do perfil
+em $\alpha_{eff}$, e $C_{D_i}$, que é a parte que aparece por a asa ser finita. A sustentação local
+fica inclinada para trás de $\alpha_i$, e como $\alpha_i$ cresce com a sustentação, $C_{D_i}$ cresce
+com $C_L^2$. A $5^\circ$ temos $C_{D_i}=\ResNum{4}{\ResWingCDiFive}$, \ResQty{0}{\ResWingCDiShare}{\percent} da resistência total, e
+comparando com $C_L^2/\pi\Lambda$ obtém-se $e\approx\ResNum{2}{\ResWingSpanEfficiency}$. A polar (Figura~\ref{fig:curvas_polar})
+é aproximadamente parabólica até perto da perda, onde $C_{D_0}$ dispara. A eficiência máxima da asa
+é $E_{max}=\ResNum{1}{\ResAsaEmax}$, a $\ResQty{2}{\ResAsaAlphaEmax}{\degree}$ e $C_L=\ResNum{2}{\ResAsaCLEmax}$ (Figura~\ref{fig:curvas_E}), bastante abaixo dos
+$\ResNum{1}{\ResPerfilEmax}$ do perfil, e acontece a um $C_L$ mais baixo. A resistência induzida penaliza sobretudo os $C_L$ altos, reduzindo a eficiência e deslocando
+o seu máximo para um coeficiente de sustentação inferior.
 
 \begin{figure}[H]
 \centering
@@ -71,26 +90,15 @@ compatíveis com o pequeno momento do perfil reflexo utilizado.
 \label{fig:curvas_polar}
 \end{figure}
 
-Na Figura~\ref{fig:curvas_CD} a resistência está separada em $C_{D_0}$, que vem do $c_d$ do perfil
-em $\alpha_{eff}$, e $C_{D_i}$, que é a parte que aparece por a asa ser finita. A sustentação local
-fica inclinada para trás de $\alpha_i$, e como $\alpha_i$ cresce com a sustentação, $C_{D_i}$ cresce
-com $C_L^2$. A $5^\circ$ temos $C_{D_i}=\ResNum{4}{\ResWingCDiFive}$, \ResQty{0}{\ResWingCDiShare}{\percent} da resistência total, e
-comparando com $C_L^2/\pi\Lambda$ obtém-se $e\approx\ResNum{2}{\ResWingSpanEfficiency}$. A polar (Figura~\ref{fig:curvas_polar})
-é aproximadamente parabólica até perto da perda, onde $C_{D_0}$ dispara. A eficiência máxima da asa
-é $E_{max}=\ResNum{1}{\ResAsaEmax}$, a $\ResQty{2}{\ResAsaAlphaEmax}{\degree}$ e $C_L=\ResNum{2}{\ResAsaCLEmax}$ (Figura~\ref{fig:curvas_E}), bastante abaixo dos
-$\ResNum{1}{\ResPerfilEmax}$ do perfil, e acontece a um $C_L$ mais baixo. A resistência induzida penaliza sobretudo os $C_L$ altos, reduzindo a eficiência e deslocando
-o seu máximo para um coeficiente de sustentação inferior.
-
-\begin{table}[H]
-\centering
-\caption{Parâmetros característicos da asa e do perfil 2D da raiz. $C_{L\alpha}$ por ajuste linear
-entre $-4^\circ$ e $8^\circ$; $C_{L,max}$ e $E_{max}$ com um varrimento de $0{,}25^\circ$ à volta do
-máximo (só pontos convergidos).}
-\label{tab:parametros}
-\input{../Solver/results/parametros.tex}
-\end{table}
-
 \subsection*{Distribuições ao longo da envergadura e início da perda}
+
+Na Figura~\ref{fig:distribuicoes} vê-se que o $c_l$ não é constante ao longo da envergadura. A
+circulação tem uma forma parecida com a elíptica, mas como a corda diminui para a ponta, o $c_l$
+local aumenta para fora. A $5^\circ$ vai de $\ResNum{3}{\ResSpanCLRoot}$ na raiz até um máximo de $\ResNum{3}{\ResSpanCLmax}$ em
+$2y/b\approx\ResNum{2}{\ResSpanEtaMax}$, e depois cai junto à ponta, onde o $\alpha_i$ é muito maior ($\ResQty{1}{\ResSpanAlphaTip}{\degree}$ na
+última fatia, contra $\ResQty{1}{\ResSpanAlphaAtMax}{\degree}$ a meio da semiasa) devido à variação de circulação e à influência da esteira junto à ponta. Há também um pico
+de $\alpha_i$ na raiz, compatível com a mudança de declive da distribuição de corda entre as
+semiasas, e a sua amplitude pode depender da discretização.
 
 \begin{figure}[H]
 \centering
@@ -99,14 +107,6 @@ máximo (só pontos convergidos).}
 $\ResQty{1}{\ResSpanAlphaMax}{\degree}$ (ângulo de $C_{L,max}$), com o $c_{l,max}$ do perfil 2D.}
 \label{fig:distribuicoes}
 \end{figure}
-
-Na Figura~\ref{fig:distribuicoes} vê-se que o $c_l$ não é constante ao longo da envergadura. A
-circulação tem uma forma parecida com a elíptica, mas como a corda diminui para a ponta, o $c_l$
-local aumenta para fora. A $5^\circ$ vai de $\ResNum{3}{\ResSpanCLRoot}$ na raiz até um máximo de $\ResNum{3}{\ResSpanCLmax}$ em
-$2y/b\approx\ResNum{2}{\ResSpanEtaMax}$, e depois cai junto à ponta, onde o $\alpha_i$ é muito maior ($\ResQty{1}{\ResSpanAlphaTip}{\degree}$ na
-última fatia, contra $\ResQty{1}{\ResSpanAlphaAtMax}{\degree}$ a meio da semiasa) devido à variação de circulação e à influência da esteira junto à ponta. Há também um pico
-de $\alpha_i$ na raiz, compatível com a mudança de declive da distribuição de corda entre as
-semiasas; a sua amplitude pode depender da discretização.
 
 O início da perda é identificado quando $\alpha_{eff}$ de uma secção atinge primeiro os
 $\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$ do $c_{l,max}$ do perfil. Isso acontece a $\alpha=\ResQty{2}{\ResStallAlpha}{\degree}$, nas secções simétricas
@@ -179,7 +179,6 @@ As distribuições observadas são consistentes com as curvas da Figura~\ref{fig
 
 \subsection*{Influência do alongamento na eficiência aerodinâmica}
 
-
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.49\linewidth]{../Solver/figures/aspect_ratio/AR_polar.pdf}\hfill
@@ -198,7 +197,6 @@ As distribuições observadas são consistentes com as curvas da Figura~\ref{fig
 \tbd{Autores: interpretar a influência do alongamento.}
 
 \subsection*{Deflexão assimétrica dos ailerons}
-
 
 \begin{figure}[H]
 \centering
