@@ -2,15 +2,15 @@
 
 \subsection*{Implementação do método}
 
-Na teoria da linha sustentadora~\cite{anderson,katz} a asa é substituída por um vórtice ligado
-$\Gamma(y)$ colocado sobre a linha a $c/4$. Sempre que $\Gamma$ varia ao longo da envergadura é
-largado um vórtice livre, e estes vórtices induzem na asa uma velocidade para baixo
-(\emph{downwash}) que diminui o ângulo de ataque visto por cada secção. As hipóteses são as do
+Na teoria da linha sustentadora~\cite{anderson,katz} a asa é modelada por filamentos de vórtices em
+ferradura sobrepostos. Os troços ligados à asa ficam sobre a linha a $c/4$ e somam a circulação
+$\Gamma(y)$, responsável pela sustentação. Os troços livres partem de cada ponto onde $\Gamma$ varia
+e estendem-se para jusante até ao infinito. Estes troços livres induzem na asa uma velocidade para
+baixo (\emph{downwash}) que diminui o ângulo de ataque visto por cada secção. As hipóteses são as do
 modelo: escoamento incompressível, alongamento elevado, esteira plana, $\alpha_i$ pequeno e cada
 secção a comportar-se como um perfil 2D no seu ângulo efetivo. Na versão não linear~\cite{sivells} o
 $c_l$ de cada secção é lido na curva 2D real, que já inclui a viscosidade e a perda, e por isso o
-problema tem de ser resolvido de forma iterativa. O solver foi escrito em MATLAB, resolve a asa
-completa sem impor simetria e segue o diagrama da Figura~\ref{fig:diagrama}.
+problema tem de ser resolvido de forma iterativa. O solver foi escrito em MATLAB e segue o diagrama da Figura~\ref{fig:diagrama}.
 
 \begin{figure}[H]
 \centering

@@ -1,18 +1,22 @@
-\section*{Modelização da asa}
+\section*{Modelação da asa}
 
 \subsection*{Geometria da asa}
 
 A Tabela~\ref{tab:asa_sr22} resume a geometria da asa e a Figura~\ref{fig:planta} mostra a forma em
-planta. A envergadura e a área alar foram tiradas do certificado de tipo~\cite{easa_tcds}. O resto foi
-medido no modelo CAD da asa que o grupo fez a partir das três vistas do avião~\cite{blueprint_sr22}; o
-modelo foi exportado para STL e cortado em várias secções ao longo da envergadura. Cada semiasa é
-trapezoidal, com o bordo de ataque a recuar $2{,}2^\circ$ e o bordo de fuga a avançar $6{,}5^\circ$, o
-que deixa a linha a $c/4$ sem flecha. Para confirmar o modelo comparou-se com os dados publicados: a
-área dá $\SI{13.461}{m^2}$ (certificado: $\SI{13.46}{m^2}$) e a corda média aerodinâmica dá
-$\SI{1.210}{m}$, o valor do manual~\cite{poh_sr22}. Como os ailerons estão modelados como peças
-separadas, foi também possível medir onde começam e acabam e a sua corda relativa, que passa de
-$0{,}267$ para $0{,}217$ ao longo do aileron. Para o coeficiente de momento usou-se como corda de
-referência $\bar c=S/b=\SI{1.153}{m}$, que é menor do que a MAC por a asa ser afilada.
+planta. A envergadura e a área alar são as do certificado de tipo~\cite{easa_tcds}. Como as cordas, a
+forma em planta e a posição dos ailerons não vêm publicadas, o grupo modelou a asa em SolidWorks: as
+coordenadas do perfil foram postas à escala das cordas da raiz e da ponta, colocadas nas posições
+correspondentes à envergadura do certificado, e a asa foi gerada por um \emph{loft} entre as duas
+secções, sem torção. Os ailerons foram separados da superfície da asa nas posições medidas na vista
+de cima do avião~\cite{blueprint_sr22}. As cordas e os ailerons usados no cálculo foram depois
+medidos no modelo, exportado para STL e cortado em secções ao longo da envergadura. Como a área e a
+corda média aerodinâmica não foram impostas na construção, servem para verificar o modelo: a área dá
+$\SI{13.461}{m^2}$, contra $\SI{13.46}{m^2}$ no certificado, e a corda média aerodinâmica dá
+$\SI{1.210}{m}$, igual à do manual de operação~\cite{poh_sr22}. Cada semiasa é trapezoidal, com o
+bordo de ataque a recuar $2{,}2^\circ$ e o bordo de fuga a avançar $6{,}5^\circ$, o que deixa a linha
+a $c/4$ sem flecha. A corda relativa dos ailerons passa de $0{,}267$ para $0{,}217$ ao longo do
+aileron. Para o coeficiente de momento usou-se como corda de referência $\bar c=S/b=\SI{1.153}{m}$,
+que é menor do que a MAC por a asa ser afilada.
 
 \begin{table}[H]
   \centering
@@ -73,7 +77,7 @@ Depois desta conversão, $c_{m,c/4}$ varia pouco na zona linear (entre $+0{,}016
 seria de esperar perto do centro aerodinâmico. Entre os pontos da tabela interpolou-se com
 \texttt{pchip}, para não aparecerem oscilações perto do $c_{l,max}$.
 
-\subsection*{Modelização dos ailerons}
+\subsection*{Modelação dos ailerons}
 
 Para os ailerons usou-se a teoria dos perfis delgados~\cite{anderson}. Defletir o aileron de $\delta$
 (positivo com o bordo de fuga para baixo) é o mesmo que somar à linha média um declive
@@ -87,8 +91,8 @@ obtém-se
   \Delta\alpha_{L0} = -\tau\,\delta, \qquad
   \tau = 1-\frac{\theta_h-\sin\theta_h}{\pi}, \qquad \cos\theta_h = 1-\frac{2x_h}{c},
 \end{equation}
-onde $\tau$ é a eficácia do aileron. Com a corda relativa média, $c_a/c=0{,}242$, fica
-$\theta_h=121{,}1^\circ$ e $\tau=\ResNum{3}{\ResAileronTau}$. Como a deflexão não muda o declive da curva, as curvas com
+Com a corda relativa média, $c_a/c=0{,}242$, fica $\theta_h=121{,}1^\circ$ e $\tau=\ResNum{3}{\ResAileronTau}$.
+Como a deflexão não muda o declive da curva, as curvas com
 aileron obtiveram-se deslocando as do CFD, $c_l(\alpha,\delta)=c_l(\alpha+\tau\delta,0)$, e da mesma
 forma para $c_d$ e $c_m$ (Figura~\ref{fig:ailerons_cl}). Isto obriga a admitir que o $c_{l,max}$ não
 muda com a deflexão e a ignorar a variação de $c_m$ causada pelo aileron e as perdas de eficácia por
