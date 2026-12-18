@@ -87,27 +87,36 @@ figDir = fullfile(root, 'figures');
 if ~exist(figDir, 'dir'), mkdir(figDir); end
 
 % (a) C_p(x/c) nas três secções
-fig = figure('Units', 'centimeters', 'Position', [2 2 14 9], 'Color', 'w', 'Visible', 'off');
+fig = figure('Units', 'centimeters', 'Position', [2 2 16 11], 'Color', 'w', 'Visible', 'off');
 try, theme(fig, 'light'); catch, end
 ax = axes(fig); hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
-cols = lines(numel(yS)); h = gobjects(numel(yS), 1);
+cols = lines(numel(yS)); hU = gobjects(numel(yS), 1); hL = hU;
 for k = 1:numel(yS)
     m = abs(PS.y_m - yS(k)) < 1e-12;
     u = m & PS.surface == "upper"; l = m & PS.surface == "lower";
-    h(k) = plot(ax, PS.x_c(u), PS.cp(u), '-', 'Color', cols(k,:), 'LineWidth', 1.2);
-    plot(ax, PS.x_c(l), PS.cp(l), '--', 'Color', cols(k,:), 'LineWidth', 1.2, 'HandleVisibility', 'off');
+    hU(k) = plot(ax, PS.x_c(u), PS.cp(u), '-', 'Color', cols(k,:), 'LineWidth', 1.4);
+    hL(k) = plot(ax, PS.x_c(l), PS.cp(l), '--', 'Color', cols(k,:), 'LineWidth', 1.4);
 end
-hU = plot(ax, NaN, NaN, 'k-'); hL = plot(ax, NaN, NaN, 'k--');
-set(ax, 'YDir', 'reverse', 'FontSize', 9);
+set(ax, 'YDir', 'reverse', 'FontSize', 10);
 xlabel(ax, 'x/c'); ylabel(ax, 'C_p');
-lab = arrayfun(@(e, a) sprintf('2y/b = %.1f  (\\alpha_{eff} = %.2f^\\circ)', e, a), etaSec, aS, ...
-    'UniformOutput', false);
-legend(ax, [h; hU; hL], [lab, {'extradorso', 'intradorso'}], 'Location', 'southeast', 'FontSize', 8);
+secNames = {'Raiz', '50%', '90%'};
+labU = cell(1,numel(yS)); labL = labU;
+for k = 1:numel(yS)
+    labU{k} = sprintf('%s (%.2f\\circ) — Extradorso', secNames{k}, aS(k));
+    labL{k} = sprintf('%s (%.2f\\circ) — Intradorso', secNames{k}, aS(k));
+end
+legend(ax, [hU; hL], [labU, labL], 'Location', 'southoutside', 'NumColumns', 2, 'FontSize', 9);
 saveFig(fig, figDir, 'pressoes_Cp_seccoes');
 
-% (b) mapas de contornos sobre a forma em planta (mesma escala de cores)
+% (b) mapas de contornos sobre a forma em planta.
+% Escala cromática logarítmica simétrica, comum às duas superfícies.
+% A transformação só afeta a representação; os CSV conservam o Cp original.
 lim = [min([CpU(:); CpL(:)]), max([CpU(:); CpL(:)])];
-lev = linspace(lim(1), lim(2), 41);
+C0 = 0.1;
+transform = @(c) sign(c).*log10(1+abs(c)/C0);
+limits = transform([-1 1]);
+ticks = [-1 -0.5 -0.2 -0.1 0 0.1 0.2 0.5 1];
+lev = linspace(limits(1),limits(2),73);
 yo  = linspace(-b/2, b/2, 201).';
 xo  = [xLEf(yo); flipud(xLEf(yo) + wing.c(yo)); xLEf(yo(1))];
 yo  = [yo; flipud(yo); yo(1)];
@@ -118,16 +127,20 @@ ttl = {'Extradorso', 'Intradorso'}; CP = {CpU, CpL};
 for k = 1:2
     ax = nexttile(tl); hold(ax, 'on'); box(ax, 'on');
     warning('off', 'MATLAB:print:ContentTypeImageSuggested');
-    contourf(ax, YY, XX, CP{k}, lev, 'LineStyle', 'none');
+    Cplot = transform(CP{k});
+    contourf(ax, YY, XX, Cplot, lev, 'LineStyle', 'none');
     plot(ax, yo, xo, 'k-', 'LineWidth', 1.0);
-    clim(ax, lim); colormap(ax, turbo);
+    clim(ax, limits); colormap(ax, turbo);
     axis(ax, 'equal'); set(ax, 'YDir', 'reverse', 'FontSize', 9);
     xlim(ax, b/2*[-1.02 1.02]); ylim(ax, [min(xo) - 0.1, max(xo) + 0.1]);
     ylabel(ax, 'x [m]'); title(ax, sprintf('%s, \\alpha = %g^\\circ', ttl{k}, alphaDeg), 'FontWeight', 'normal');
 end
 xlabel(ax, 'y [m]');
 cb = colorbar(ax); cb.Layout.Tile = 'east'; cb.Label.String = 'C_p';
-saveFig(fig, figDir, 'pressoes_mapa');
+cb.Ticks = transform(ticks); cb.TickLabels = compose('%g', ticks);
+% Exportar o mapa como imagem de alta resolução evita costuras brancas
+% entre as regiões preenchidas do PDF vetorial.
+saveFig(fig, figDir, 'pressoes_mapa', 'image');
 
 %% 5. ficheiros de resultados
 resDir = fullfile(root, 'results');
@@ -138,8 +151,9 @@ fprintf('alpha_eff nas secções: ');
 fprintf('2y/b = %.1f -> %.3f graus;  ', [etaSec; aS]);
 fprintf('\nMapa: %d secções da semiasa direita (+ raiz), C_p entre %.3f e %.3f\n', nY, lim);
 
-function saveFig(fig, figDir, name)
-exportgraphics(fig, fullfile(figDir, [name '.pdf']), 'ContentType', 'vector');
+function saveFig(fig, figDir, name, contentType)
+if nargin < 4, contentType = 'vector'; end
+exportgraphics(fig, fullfile(figDir, [name '.pdf']), 'ContentType', contentType, 'Resolution', 600);
 % PNG com print: o exportgraphics em modo batch (sem ecrã) dá tamanhos errados
 set(fig, 'PaperPositionMode', 'auto');
 print(fig, fullfile(figDir, [name '.png']), '-dpng', '-r200');

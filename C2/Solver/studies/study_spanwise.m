@@ -95,20 +95,22 @@ fclose(fid);
 if makeFigures
     b = cfg.wing.b;
     lab = arrayfun(@(a) sprintf('\\alpha = %g^\\circ', a), alphaPlot, 'UniformOutput', false);
-    fig = figure('Units', 'centimeters', 'Position', [2 2 17 13]);
+    fig = figure('Units', 'centimeters', 'Position', [2 2 17 14], 'Color', 'w');
+    tl = tiledlayout(fig,2,1,'TileSpacing','compact','Padding','compact');
 
-    subplot(2,1,1); hold on; grid on; box on;
+    ax1 = nexttile(tl); hold on; grid on; box on;
     for k = 1:numel(D), plot(2*D(k).y/b, D(k).cl, 'LineWidth', 1.2); end
-    plot([-1 1], af.clMax*[1 1], 'k--');
+    plot([-1 1], af.clMax*[1 1], 'k--', 'LineWidth', 1.6);
     xlabel('2y/b'); ylabel('c_l(y)');
-    legend([lab, {'c_{l,max} do perfil 2D'}], 'Location', 'southoutside', 'Orientation', 'horizontal');
+    lg = legend(ax1, [lab, {'c_{l,max} (2D)'}], 'NumColumns', 3);
+    lg.Layout.Tile = 'south';
 
-    subplot(2,1,2); hold on; grid on; box on;
+    nexttile(tl); hold on; grid on; box on;
     for k = 1:numel(D), plot(2*D(k).y/b, D(k).alphaI, 'LineWidth', 1.2); end
     xlabel('2y/b'); ylabel('\alpha_i(y) [^\circ]');
 
     if ~exist(fullfile(root, 'figures'), 'dir'), mkdir(fullfile(root, 'figures')); end
-    set(fig, 'PaperUnits', 'centimeters', 'PaperSize', [17 13], 'PaperPosition', [0 0 17 13]);
+    set(fig, 'PaperUnits', 'centimeters', 'PaperSize', [17 14], 'PaperPosition', [0 0 17 14]);
     print(fig, fullfile(root, 'figures', 'distribuicoes_envergadura.pdf'), '-dpdf');
 
     % CL(alpha) do varrimento, com os casos que não convergiram marcados
