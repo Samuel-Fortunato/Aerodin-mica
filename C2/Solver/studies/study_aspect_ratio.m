@@ -3,12 +3,32 @@ clc;
 clear;
 close all;
 
-%% 1. Configuração inicial 
-root = fileparts(fileparts(mfilename('fullpath')));
-addpath(genpath(root));
+%% 1. Configuração inicial
+
+% Localização do script
+scriptPath = mfilename('fullpath');
+
+assert(~isempty(scriptPath), ...
+    'Execute o script completo a partir do ficheiro.');
+
+% Localização da pasta Solver
+root = fileparts(fileparts(scriptPath));
+
+assert(isfile(fullfile(root,'config_C2.m')), ...
+    'Não foi possível localizar a pasta Solver.');
+
+% Adicionar as funções ao MATLAB Path
+addpath(genpath(root),'-begin');
+
+% Verificar a configuração utilizada
+assert(strcmpi(which('config_C2'), ...
+    fullfile(root,'config_C2.m')), ...
+    'Está a ser utilizada outra versão de config_C2.');
 
 cfg = config_C2();
 
+fprintf('Pasta Solver: %s\n',root);
+fprintf('Perfil aerodinâmico: %s\n',cfg.af.name);
 %% 2. Parâmetros geométricos constantes
 
 S = cfg.wing.S;
@@ -25,7 +45,7 @@ nAR = numel(AR_list);
 
 b_list = zeros(nAR,1);
 cr_list = zeros(nAR,1);
-ct_lis = zeros(nAR,1);
+ct_list = zeros(nAR,1);
 
 S_check = zeros(nAR,1);
 lambda_check = zeros(nAR,1);
@@ -337,6 +357,8 @@ E_plot = E;
 invalid = ~converged | ...
     ~isfinite(CL) | ...
     ~isfinite(CD) | ...
+    ~isfinite(CDi) | ...
+    ~isfinite(CD0) | ...
     ~isfinite(E) | ...
     CD <= 0;
 
@@ -1004,7 +1026,7 @@ fileNames = { ...
     'AR_polar', ...
     'AR_efficiency', ...
     'AR_efficiency_max'};
-
+nExported = 0;
 for i = 1:numel(figureNames)
 
     % Localização da figura pelo nome
@@ -1036,11 +1058,12 @@ for i = 1:numel(figureNames)
         'BackgroundColor','white');
 
     % Figura editável em MATLAB
-    savefig(fig, ...
+    savefig(fig, ...aaaw
         fullfile(figuresDir,[fileNames{i},'.fig']));
-
+    nExported = nExported + 1;
 end
-
+assert(nExported == numel(figureNames), ...
+    'Existem figuras por exportar.');
 disp('Figuras exportadas com sucesso.');
 
 %% 27. Armazenamento dos resultados MATLAB

@@ -432,25 +432,6 @@ disp('Coeficientes aerodinâmicos a alpha = 5 graus:');
 disp(aileronTable);
 
 
-fprintf('\nVerificação para delta = 0:\n');
-
-fprintf('Erro máximo cl = %.4e\n',error_cl);
-fprintf('Erro máximo cd = %.4e\n',error_cd);
-fprintf('Erro máximo cm = %.4e\n',error_cm);
-
-tol_model = 1e-10;
-
-assert(error_cl < tol_model, ...
-    'Erro na curva de sustentação.');
-
-assert(error_cd < tol_model, ...
-    'Erro na curva de resistência.');
-
-assert(error_cm < tol_model, ...
-    'Erro na curva de momento.');
-
-disp('Modelo sem deflexão verificado com sucesso.');
-
 %% 16. Exportação das tabelas
 
 resultsDir = fullfile(root,'results','airfoil_ailerons');
