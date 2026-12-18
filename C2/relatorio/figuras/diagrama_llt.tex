@@ -25,14 +25,24 @@
   \foreach \a/\b in {e0/e1,e1/e2,e2/e3,e3/e4,e4/e5,e5/e6}
     \draw[seta] (\a) -- (\b);
   \draw[seta] (e6) -- node[left, font=\footnotesize] {sim} (e7);
-  % ciclo: não convergiu -> relaxação -> volta a 2
-  \draw[seta] ([yshift=-0.22cm]e6.west) -- ++(-0.55,0) node[below right=-1pt and 0pt, font=\footnotesize] {não}
-    |- ([yshift=-0.22cm]e2.west);
+  % ciclo (não convergiu -> relaxação -> volta a 2), sempre pela esquerda
+  \coordinate (ciclo) at ([xshift=-0.5cm]e6.west);
+  \ifdefined\DiagramaCompacto
+    % slides: sem entradas, sai pelo lado do passo 6
+    \coordinate (ciclo) at ([xshift=-0.65cm]e6.west);
+    \draw[seta] (e6.west) -- node[above, font=\footnotesize] {não} (e6.west -| ciclo)
+      |- (e2.west);
+  \else
+    % relatório: sai por baixo do passo 6, para não se sobrepor à seta de entrada
+    \coordinate (cicloS) at ([xshift=0.6cm]e6.south west);
+    \draw[seta] (cicloS) -- node[right, font=\footnotesize] {não} ++(0,-0.45)
+      -| (ciclo) |- ([yshift=-0.2cm]e2.west);
+  \fi
 
   \ifdefined\DiagramaCompacto
   % ---- modo compacto: só a saída sem convergência --------------------------------
   \node[draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
-        align=flush left, text width=2.6cm, font=\small, right=0.35cm of e6] (nc) {Sem convergência:
+        align=flush left, text width=2.55cm, font=\small, right=0.35cm of e6] (nc) {Sem convergência:
     estagnação ou $\alpha_{eff}$ fora da tabela};
   \draw[setaio, dashed, red!60!black] (e6) -- (nc);
   \else
@@ -65,10 +75,15 @@
       se $e \ge \mathrm{tol}$, $\Gamma \leftarrow (1-D)\,\Gamma + D\,\Gamma_{calc}$ e volta a 2};
     \node[io, right=0.5cm of e7] (o7) {$l$, $d_i$, $d_0$, $m$ por unidade de envergadura;
       $C_L$, $C_{D_i}$, $C_{D_0}$, $C_M$, $C_l$, $E$};
-    \foreach \k in {0,...,7} {
-      \draw[setaio] (i\k) -- (e\k);
+    % entradas desenhadas por cima do ciclo, com um contorno branco que corta a linha do
+    % ciclo onde se cruzam; a do passo 2 entra acima do ponto onde chega o ciclo
+    \tikzset{halo/.style={preaction={draw=white, line width=3pt, -, shorten >=1.5mm}}}
+    \foreach \k in {0,1,3,4,5,6,7}
+      \draw[setaio, halo] (i\k.east |- e\k.west) -- (e\k.west);
+    \coordinate (in2) at ([yshift=0.15cm]e2.west);
+    \draw[setaio, halo] (i2.east |- in2) -- (in2);
+    \foreach \k in {0,...,7}
       \draw[setaio] (e\k) -- (o\k);
-    }
   
     % ---- saída sem convergência ----------------------------------------------------
     \node[io, draw=red!70!black, dashed, rounded corners=2pt, inner sep=3pt, text=red!60!black,
