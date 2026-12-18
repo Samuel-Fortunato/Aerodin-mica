@@ -128,18 +128,51 @@ efetivo $\alpha_{eff}(y)$ de cada secção.}
 \label{fig:cp_seccoes}
 \end{figure}
 
-\tbd{análise: diferenças de $C_p$ entre as três secções}
+As distribuições do coeficiente de pressão nas três secções apresentam um comportamento
+qualitativamente semelhante, uma vez que a asa mantém o mesmo perfil aerodinâmico e o mesmo
+ângulo de ataque geométrico ao longo da envergadura, sendo a variação do ângulo de ataque
+induzido contínua.
+
+A secção situada a \SI{90}{\percent} da semienvergadura, com um ângulo de ataque efetivo de
+\SI{3.63}{\degree}, apresenta uma menor sucção no extradorso e uma menor diferença de pressão
+entre as duas superfícies, associada a um menor coeficiente de sustentação local. Na raiz,
+onde o ângulo de ataque efetivo é de \SI{3.83}{\degree}, observa-se um pico de sucção mais
+pronunciado junto ao bordo de ataque. A secção situada a \SI{50}{\percent} da semienvergadura
+apresenta o maior pico de sucção, associado ao maior ângulo de ataque efetivo, de
+\SI{4.29}{\degree}.
+
+As diferenças entre as distribuições são mais pronunciadas nas proximidades do bordo de ataque,
+devido à sensibilidade da aceleração do escoamento e da posição do ponto de estagnação ao
+ângulo de ataque. À medida que se progride ao longo da corda em direção ao bordo de fuga,
+as distribuições de pressão das três secções aproximam-se.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{../Solver/figures/pressoes_mapa.pdf}
 \caption{Mapa de $C_p$ sobre a forma em planta no extradorso e no intradorso, para $\alpha=5^\circ$,
 construído com todas as secções da semiasa direita e espelhado para a esquerda (solução simétrica com
-os ailerons sem deflexão).}
+os ailerons sem deflexão). Escala cromática logarítmica simétrica comum ($C_0=0{,}1$), com transformação $\mathrm{sgn}(C_p)\log_{10}(1+|C_p|/C_0)$.}
 \label{fig:cp_mapa}
 \end{figure}
 
-\tbd{análise: distribuição de pressões ao longo da envergadura no mapa}
+No extradorso observa-se uma região de pressão reduzida que se estende desde as proximidades
+do bordo de ataque até pouco depois de metade da corda. A pressão aumenta posteriormente,
+atingindo valores positivos na região de curvatura reflexa do perfil e aproximando-se dos
+valores observados no intradorso junto ao bordo de fuga.
+
+No intradorso, o coeficiente de pressão apresenta valores próximos da unidade nas imediações
+do ponto de estagnação, diminuindo rapidamente para valores próximos de zero e mantendo-se
+relativamente constante ao longo de grande parte da corda. Junto ao bordo de fuga observa-se
+um ligeiro aumento da pressão.
+
+Nas extremidades da envergadura, os valores máximos do coeficiente de pressão junto ao
+bordo de ataque são menos pronunciados. Importa considerar que, devido à discretização
+do perfil, os pontos de controlo dos painéis não coincidem necessariamente com o ponto
+de estagnação.
+
+Os mapas apresentam simetria relativamente à raiz da asa, de acordo com a simetria
+geométrica e as condições de escoamento consideradas, sem deflexão dos ailerons.
+As distribuições observadas são consistentes com as curvas da Figura~\ref{fig:cp_seccoes}.
 
 \subsection*{Influência do alongamento na eficiência aerodinâmica}
 
