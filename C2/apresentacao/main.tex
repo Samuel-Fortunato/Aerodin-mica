@@ -73,6 +73,8 @@
 \institute{Aerodinâmica (43947), Universidade de Aveiro, 2026/2027}
 \date{18 de dezembro de 2026}
 
+\input{../Solver/results/resultados_macros.tex}
+
 \begin{document}
 
 % ---- 1. título ------------------------------------------------------------------
@@ -107,7 +109,7 @@
         \toprule
         $b$ & \SI{11.67}{m} \\
         $S$ & \SI{13.46}{m^2} \\
-        $\Lambda = b^2/S$ & \num{10.12} \\
+        $\Lambda = b^2/S$ & \ResNum{2}{\ResARRef} \\
         $\lambda = c_t/c_r$ & \num{0.4455} \\
         $c_r$, $c_t$ & \SI{1.596}{m}, \SI{0.711}{m} \\
         MAC & \SI{1.210}{m} \\
@@ -175,8 +177,8 @@
       \small\raggedright
       $\alpha = \SI{5}{\degree}$. Com $N = 80$, $C_L$ fica a \SI{0.10}{\percent} e $C_{D_i}$ a
       \SI{0.29}{\percent} dos valores com $N = 320$.\par\vspace{0.15cm}
-      Início da perda: $\alpha = \SI{16.75}{\degree}$, em $2y/b = \num{0.59}$.\par
-      Sem convergência a partir de $\alpha = \SI{18.75}{\degree}$.\par\vspace{0.25cm}
+      Início da perda: $\alpha = \ResQty{2}{\ResStallAlpha}{\degree}$, em $2y/b = \ResNum{2}{\ResStallEta}$.\par
+      Sem convergência a partir de $\alpha = \ResQty{2}{\ResFailAlpha}{\degree}$.\par\vspace{0.25cm}
       \explicacao[1.2cm]{Shany}
     \end{column}
     \begin{column}{0.52\textwidth}
@@ -225,7 +227,7 @@
   \vspace{0.3cm}
   \small
   $C_D = C_{D_0} + C_{D_i}$, entre \SI{-10}{\degree} e \SI{20}{\degree}. A tracejado, o perfil 2D da
-  raiz. $E_{max} = \num{19.8}$ a $\alpha = \SI{4.25}{\degree}$ (asa) e \num{30.0} a \SI{5.50}{\degree}
+  raiz. $E_{max} = \ResNum{1}{\ResAsaEmax}$ a $\alpha = \ResQty{2}{\ResAsaAlphaEmax}{\degree}$ (asa) e \ResNum{1}{\ResPerfilEmax} a \ResQty{2}{\ResPerfilAlphaEmax}{\degree}
   (perfil 2D).
 \end{frame}
 
@@ -264,13 +266,13 @@
         \toprule
         $\delta_a$ & \SI{0}{\degree} & \SI{2}{\degree} & \SI{5}{\degree} \\
         \midrule
-        $C_L$     & \num{0.4965} & \num{0.4966} & \num{0.4956} \\
-        $C_D$     & \num{0.02520} & \num{0.02534} & \num{0.02609} \\
-        $C_{D_i}$ & \num{0.00790} & \num{0.00801} & \num{0.00861} \\
-        $C_l$     & \num{0} & \num{-0.00696} & \num{-0.01805} \\
+        $C_L$     & \ResNum{4}{\ResAileronZeroCL} & \ResNum{4}{\ResAileronTwoCL} & \ResNum{4}{\ResAileronFiveCL} \\
+        $C_D$     & \ResNum{5}{\ResAileronZeroCD} & \ResNum{5}{\ResAileronTwoCD} & \ResNum{5}{\ResAileronFiveCD} \\
+        $C_{D_i}$ & \ResNum{5}{\ResAileronZeroCDi} & \ResNum{5}{\ResAileronTwoCDi} & \ResNum{5}{\ResAileronFiveCDi} \\
+        $C_l$     & \ResNum{5}{\ResAileronZeroRoll} & \ResNum{5}{\ResAileronTwoRoll} & \ResNum{5}{\ResAileronFiveRoll} \\
         \bottomrule
       \end{tabular}\par\vspace{0.2cm}
-      $\tau = \num{0.600}$ (perfis delgados)\par
+      $\tau = \ResNum{3}{\ResAileronTau}$ (perfis delgados)\par
       $+\delta_a$ à direita, $-\delta_a$ à esquerda
     \end{column}
   \end{columns}
@@ -289,8 +291,8 @@
     \end{column}
   \end{columns}
   \vspace{0.1cm}
-  {\small $S$, $\lambda$ e perfil constantes. $E_{max}$ vai de \num{14.5} ($\Lambda = 4$) a
-  \num{23.3} ($\Lambda = 20$).\par SR22 ($\Lambda = \num{10.12}$): $E_{max} = \num{19.8}$.\par}
+  {\small $S$, $\lambda$ e perfil constantes. $E_{max}$ vai de \ResNum{1}{\ResAREmaxFour} ($\Lambda = 4$) a
+  \ResNum{1}{\ResAREmaxTwenty} ($\Lambda = 20$).\par SR22 ($\Lambda = \ResNum{2}{\ResARRef}$): $E_{max} = \ResNum{1}{\ResAREmaxRef}$.\par}
   \vspace{0.1cm}
   \explicacao{Lucka}
 \end{frame}

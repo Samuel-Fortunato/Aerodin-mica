@@ -6,14 +6,14 @@ elíptica e de Glauert, e com $N=80$ fatias os erros de discretização ficam ab
 no resto do trabalho.
 
 Comparando a asa com o perfil, as diferenças vêm do \emph{downwash} dos vórtices livres. O declive da
-curva de sustentação baixa de $\SI{6.14}{rad^{-1}}$ para $\SI{5.07}{rad^{-1}}$, o $C_{L,max}$ desce
+curva de sustentação baixa de $\ResQty{2}{\ResPerfilCLa}{rad^{-1}}$ para $\ResQty{2}{\ResAsaCLa}{rad^{-1}}$, o $C_{L,max}$ desce
 ligeiramente e passa para um ângulo maior, e aparece a resistência induzida, que faz a eficiência
-máxima cair de $30{,}0$ para $19{,}8$. O ângulo de sustentação nula não muda porque a asa não tem
-torção. A distribuição de sustentação está perto da elíptica ($e\approx0{,}98$), mas o $c_l$ é máximo
-perto de $2y/b\approx0{,}59$ e é aí que começa a perda, a $16{,}75^\circ$, mesmo antes dos ailerons. A
-partir de $18{,}75^\circ$ o método já não converge.
+máxima cair de $\ResNum{1}{\ResPerfilEmax}$ para $\ResNum{1}{\ResAsaEmax}$. O ângulo de sustentação nula não muda porque a asa não tem
+torção. A distribuição de sustentação está perto da elíptica ($e\approx\ResNum{2}{\ResWingSpanEfficiency}$), mas o $c_l$ é máximo
+perto de $2y/b\approx\ResNum{2}{\ResStallEta}$ e é aí que começa a perda, a $\ResQty{2}{\ResStallAlpha}{\degree}$, mesmo antes dos ailerons. A
+partir de $\ResQty{2}{\ResFailAlpha}{\degree}$ o método já não converge.
 
-No estudo do alongamento, $E_{max}$ aumentou de $14{,}5$ para $23{,}3$ entre $\Lambda=4$ e
+No estudo do alongamento, $E_{max}$ aumentou de $\ResNum{1}{\ResAREmaxFour}$ para $\ResNum{1}{\ResAREmaxTwenty}$ entre $\Lambda=4$ e
 $\Lambda=20$, com ganhos cada vez menores. Nos ailerons, a deflexão assimétrica dá um momento de
 rolamento quase proporcional a $\delta_a$, praticamente não altera o $C_L$ e aumenta a resistência
 induzida, com mais resistência do lado da asa que sobe.

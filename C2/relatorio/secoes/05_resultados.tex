@@ -25,17 +25,17 @@ CFD sobrepostas. As cruzes vermelhas marcam os ângulos em que o método não co
 \end{figure}
 
 Na Figura~\ref{fig:curvas_CL} e na Tabela~\ref{tab:parametros} vê-se o efeito mais claro da asa
-finita. O declive da asa é $C_{L\alpha}=\SI{5.07}{rad^{-1}}$, cerca de \SI{17}{\percent} abaixo do do
-perfil ($\SI{6.14}{rad^{-1}}$). Isto deve-se ao \emph{downwash}: cada secção está a um ângulo efetivo
+finita. O declive da asa é $C_{L\alpha}=\ResQty{2}{\ResAsaCLa}{rad^{-1}}$, cerca de \ResQty{0}{\ResSlopeReduction}{\percent} abaixo do do
+perfil ($\ResQty{2}{\ResPerfilCLa}{rad^{-1}}$). Isto deve-se ao \emph{downwash}: cada secção está a um ângulo efetivo
 $\alpha_{eff}=\alpha-\alpha_i$ menor do que o geométrico, e como $\alpha_i$ aumenta com a sustentação,
 $C_L$ cresce mais devagar do que $c_l$. Para uma asa elíptica a teoria dá
-$C_{L\alpha}=a_0/(1+a_0/\pi\Lambda)=\SI{5.14}{rad^{-1}}$, muito perto do valor obtido, o que mostra
+$C_{L\alpha}=a_0/(1+a_0/\pi\Lambda)=\ResQty{2}{\ResEllipticSlope}{rad^{-1}}$, muito perto do valor obtido, o que mostra
 que esta asa não anda longe do caso elíptico.
 
-O ângulo de sustentação nula é o mesmo na asa e no perfil ($-0{,}54^\circ$). Faz sentido, porque sem
+O ângulo de sustentação nula é o mesmo na asa e no perfil ($\ResQty{2}{\ResAsaAlphaZero}{\degree}$). Faz sentido, porque sem
 torção e com o mesmo perfil em toda a asa, a $\alpha_{L0}$ todas as secções têm $c_l=0$, não há
-circulação e portanto também não há \emph{downwash}. O $C_{L,max}$ da asa ($1{,}332$ a $17{,}5^\circ$)
-é ligeiramente menor do que o do perfil ($1{,}361$ a $15^\circ$) e aparece a um ângulo maior. O ângulo
+circulação e portanto também não há \emph{downwash}. O $C_{L,max}$ da asa ($\ResNum{3}{\ResAsaCLmax}$ a $\ResQty{1}{\ResAsaAlphaCLmax}{\degree}$)
+é ligeiramente menor do que o do perfil ($\ResNum{3}{\ResPerfilCLmax}$ a $\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$) e aparece a um ângulo maior. O ângulo
 é maior por causa do \emph{downwash}, e o máximo é menor porque o $c_l$ não é igual em toda a asa:
 quando as secções mais carregadas chegam ao $c_{l,max}$, as outras ainda estão abaixo.
 
@@ -74,11 +74,11 @@ devido ao \emph{reflex} do perfil.
 Na Figura~\ref{fig:curvas_CD} a resistência está separada em $C_{D_0}$, que vem do $c_d$ do perfil
 em $\alpha_{eff}$, e $C_{D_i}$, que é a parte que aparece por a asa ser finita. A sustentação local
 fica inclinada para trás de $\alpha_i$, e como $\alpha_i$ cresce com a sustentação, $C_{D_i}$ cresce
-com $C_L^2$. A $5^\circ$ temos $C_{D_i}=0{,}0079$, \SI{31}{\percent} da resistência total, e
-comparando com $C_L^2/\pi\Lambda$ obtém-se $e\approx0{,}98$. A polar (Figura~\ref{fig:curvas_polar})
+com $C_L^2$. A $5^\circ$ temos $C_{D_i}=\ResNum{4}{\ResWingCDiFive}$, \ResQty{0}{\ResWingCDiShare}{\percent} da resistência total, e
+comparando com $C_L^2/\pi\Lambda$ obtém-se $e\approx\ResNum{2}{\ResWingSpanEfficiency}$. A polar (Figura~\ref{fig:curvas_polar})
 é aproximadamente parabólica até perto da perda, onde $C_{D_0}$ dispara. A eficiência máxima da asa
-é $E_{max}=19{,}8$, a $4{,}25^\circ$ e $C_L=0{,}43$ (Figura~\ref{fig:curvas_E}), bastante abaixo dos
-$30{,}0$ do perfil, e acontece a um $C_L$ mais baixo. A diferença vem quase toda da resistência
+é $E_{max}=\ResNum{1}{\ResAsaEmax}$, a $\ResQty{2}{\ResAsaAlphaEmax}{\degree}$ e $C_L=\ResNum{2}{\ResAsaCLEmax}$ (Figura~\ref{fig:curvas_E}), bastante abaixo dos
+$\ResNum{1}{\ResPerfilEmax}$ do perfil, e acontece a um $C_L$ mais baixo. A diferença vem quase toda da resistência
 induzida, que penaliza mais os $C_L$ altos.
 
 \begin{table}[H]
@@ -96,25 +96,25 @@ máximo (só pontos convergidos).}
 \centering
 \includegraphics[width=0.82\linewidth]{../Solver/figures/distribuicoes_envergadura.pdf}
 \caption{Distribuição de $c_l(y)$ e de $\alpha_i(y)$ a $\alpha=0^\circ$, $5^\circ$, $10^\circ$ e
-$17{,}5^\circ$ (ângulo de $C_{L,max}$), com o $c_{l,max}$ do perfil 2D.}
+$\ResQty{1}{\ResSpanAlphaMax}{\degree}$ (ângulo de $C_{L,max}$), com o $c_{l,max}$ do perfil 2D.}
 \label{fig:distribuicoes}
 \end{figure}
 
 Na Figura~\ref{fig:distribuicoes} vê-se que o $c_l$ não é constante ao longo da envergadura. A
 circulação tem uma forma parecida com a elíptica, mas como a corda diminui para a ponta, o $c_l$
-local aumenta para fora. A $5^\circ$ vai de $0{,}475$ na raiz até um máximo de $0{,}524$ em
-$2y/b\approx0{,}59$, e depois cai junto à ponta, onde o $\alpha_i$ é muito maior ($3{,}1^\circ$ na
-última fatia, contra $0{,}7^\circ$ a meio da semiasa) por causa do vórtice de ponta. Há também um pico
+local aumenta para fora. A $5^\circ$ vai de $\ResNum{3}{\ResSpanCLRoot}$ na raiz até um máximo de $\ResNum{3}{\ResSpanCLmax}$ em
+$2y/b\approx\ResNum{2}{\ResSpanEtaMax}$, e depois cai junto à ponta, onde o $\alpha_i$ é muito maior ($\ResQty{1}{\ResSpanAlphaTip}{\degree}$ na
+última fatia, contra $\ResQty{1}{\ResSpanAlphaAtMax}{\degree}$ a meio da semiasa) por causa do vórtice de ponta. Há também um pico
 de $\alpha_i$ na raiz, que atribuímos à mudança de inclinação dos bordos no ponto onde as duas
 semiasas trapezoidais se juntam.
 
 A perda começa onde o $c_l$ local é maior, porque é aí que $\alpha_{eff}$ chega primeiro aos
-$15^\circ$ do $c_{l,max}$ do perfil. Isso acontece a $\alpha=16{,}75^\circ$, na secção
-$y=\SI{3.43}{m}$ ($2y/b\approx0{,}59$), pouco antes do início dos ailerons ($2y/b=0{,}64$). Não é o
+$\ResQty{0}{\ResPerfilAlphaCLmax}{\degree}$ do $c_{l,max}$ do perfil. Isso acontece a $\alpha=\ResQty{2}{\ResStallAlpha}{\degree}$, na secção
+$y=\ResQty{2}{\ResStallY}{m}$ ($2y/b\approx\ResNum{2}{\ResStallEta}$), pouco antes do início dos ailerons ($2y/b=0{,}64$). Não é o
 ideal, porque uma perda nesta zona pode tirar eficácia aos ailerons, e é por isso que as asas reais
 costumam ter torção negativa (\emph{washout}), que aqui não foi considerada. Aumentando $\alpha$, a
-zona em perda alarga-se para a raiz, e a $17{,}5^\circ$ o $c_l$ está praticamente no máximo entre
-$2y/b\approx0{,}2$ e $0{,}6$. A partir de $18{,}75^\circ$ o método deixa de convergir, pelas razões
+zona em perda alarga-se para a raiz, e a $\ResQty{1}{\ResSpanAlphaMax}{\degree}$ o $c_l$ está praticamente no máximo entre
+$2y/b\approx0{,}2$ e $0{,}6$. A partir de $\ResQty{2}{\ResFailAlpha}{\degree}$ o método deixa de convergir, pelas razões
 explicadas no Procedimento.
 
 \subsection*{Distribuição de pressões sobre a asa}
@@ -134,12 +134,12 @@ qualitativamente semelhante, uma vez que a asa mantém o mesmo perfil aerodinâm
 induzido contínua.
 
 A secção situada a \SI{90}{\percent} da semienvergadura, com um ângulo de ataque efetivo de
-\SI{3.63}{\degree}, apresenta uma menor sucção no extradorso e uma menor diferença de pressão
+\ResQty{2}{\ResCpAlphaOuter}{\degree}, apresenta uma menor sucção no extradorso e uma menor diferença de pressão
 entre as duas superfícies, associada a um menor coeficiente de sustentação local. Na raiz,
-onde o ângulo de ataque efetivo é de \SI{3.83}{\degree}, observa-se um pico de sucção mais
+onde o ângulo de ataque efetivo é de \ResQty{2}{\ResCpAlphaRoot}{\degree}, observa-se um pico de sucção mais
 pronunciado junto ao bordo de ataque. A secção situada a \SI{50}{\percent} da semienvergadura
 apresenta o maior pico de sucção, associado ao maior ângulo de ataque efetivo, de
-\SI{4.29}{\degree}.
+\ResQty{2}{\ResCpAlphaMid}{\degree}.
 
 As diferenças entre as distribuições são mais pronunciadas nas proximidades do bordo de ataque,
 devido à sensibilidade da aceleração do escoamento e da posição do ponto de estagnação ao
@@ -212,9 +212,9 @@ As distribuições observadas são consistentes com as curvas da Figura~\ref{fig
 \toprule
 $\delta_a$ [\si{\degree}] & $C_L$ & $C_D$ & $C_{D_i}$ & $C_l$ \\
 \midrule
-0 & \num{0.49652} & \num{0.02520} & \num{0.00790} & \num{0.00000} \\
-2 & \num{0.49660} & \num{0.02534} & \num{0.00801} & \num{-0.00696} \\
-5 & \num{0.49560} & \num{0.02609} & \num{0.00861} & \num{-0.01805} \\
+0 & \ResNum{5}{\ResAileronZeroCL} & \ResNum{5}{\ResAileronZeroCD} & \ResNum{5}{\ResAileronZeroCDi} & \ResNum{5}{\ResAileronZeroRoll} \\
+2 & \ResNum{5}{\ResAileronTwoCL} & \ResNum{5}{\ResAileronTwoCD} & \ResNum{5}{\ResAileronTwoCDi} & \ResNum{5}{\ResAileronTwoRoll} \\
+5 & \ResNum{5}{\ResAileronFiveCL} & \ResNum{5}{\ResAileronFiveCD} & \ResNum{5}{\ResAileronFiveCDi} & \ResNum{5}{\ResAileronFiveRoll} \\
 \bottomrule
 \end{tabular}
 \end{table}

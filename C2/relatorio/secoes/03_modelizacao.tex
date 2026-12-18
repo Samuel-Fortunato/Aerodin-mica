@@ -88,7 +88,7 @@ obtém-se
   \tau = 1-\frac{\theta_h-\sin\theta_h}{\pi}, \qquad \cos\theta_h = 1-\frac{2x_h}{c},
 \end{equation}
 onde $\tau$ é a eficácia do aileron. Com a corda relativa média, $c_a/c=0{,}242$, fica
-$\theta_h=121{,}1^\circ$ e $\tau=0{,}600$. Como a deflexão não muda o declive da curva, as curvas com
+$\theta_h=121{,}1^\circ$ e $\tau=\ResNum{3}{\ResAileronTau}$. Como a deflexão não muda o declive da curva, as curvas com
 aileron obtiveram-se deslocando as do CFD, $c_l(\alpha,\delta)=c_l(\alpha+\tau\delta,0)$, e da mesma
 forma para $c_d$ e $c_m$ (Figura~\ref{fig:ailerons_cl}). Isto obriga a admitir que o $c_{l,max}$ não
 muda com a deflexão e a ignorar a variação de $c_m$ causada pelo aileron e as perdas de eficácia por
@@ -99,6 +99,6 @@ isto pese muito nos resultados.
 \centering
 \includegraphics[width=0.62\linewidth]{../Solver/figures/airfoil_ailerons/aileron_CL_2D.pdf}
 \caption{Curvas $c_l(\alpha)$ do perfil para $\delta=-5^\circ$, $-2^\circ$, $0^\circ$, $2^\circ$ e
-$5^\circ$, obtidas deslocando a curva do CFD de $\tau\delta$, com $\tau=0{,}600$.}
+$5^\circ$, obtidas deslocando a curva do CFD de $\tau\delta$, com $\tau=\ResNum{3}{\ResAileronTau}$.}
 \label{fig:ailerons_cl}
 \end{figure}
