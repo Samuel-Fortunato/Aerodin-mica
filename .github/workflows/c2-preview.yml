@@ -1,11 +1,9 @@
-name: Publish C2 report and presentation
+
+name: Publish report
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'C2/**'
-      - '.github/workflows/c2-preview.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +18,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,35 +29,83 @@ jobs:
       - name: Compile report
         uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
         with:
-          working_directory: C2/relatorio
+          working_directory: .
           root_file: main.tex
           latexmk_use_lualatex: true
 
-      - name: Compile presentation
-        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
-        with:
-          working_directory: C2/apresentacao
-          root_file: main.tex
-          latexmk_use_xelatex: true
-          extra_system_packages: font-liberation
-
-      - name: Publish PDFs and advance preview tag
+      - name: Publish PDF and advance preview tag
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          pdf=C2/relatorio/main.pdf
-          slides=C2/apresentacao/main.pdf
+
+          pdf=main.pdf
+          tag=c2-preview
+          api="repos/$GITHUB_REPOSITORY"
+
           test -s "$pdf"
-          test -s "$slides"
-          presentation="$RUNNER_TEMP/apresentacao.pdf"
-          cp "$slides" "$presentation"
-          published=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/c2-preview" --jq '.object.sha')
-          if [[ "$published" != "$GITHUB_SHA" ]] && git merge-base --is-ancestor "$GITHUB_SHA" "$published"; then
-            echo 'A newer revision has already been published; skipping.'
+
+          # Verify that this commit is still the current main revision.
+          remote_main=$(git ls-remote origin refs/heads/main | awk 'NR==1 {print $1}')
+
+          if [[ "$remote_main" != "$GITHUB_SHA" ]]; then
+            echo "A newer revision exists. Skipping publication."
             exit 0
           fi
-          gh release upload c2-preview "$pdf" "$presentation" --clobber
-          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/c2-preview" -f sha="$GITHUB_SHA" -F force=true >/dev/null
-          gh release edit c2-preview --title "Caso 2 — Relatório e apresentação" --notes "Relatório e apresentação compilados automaticamente a partir do commit $GITHUB_SHA."
+
+          # Check whether the preview tag exists.
+          published=""
+
+          if published=$(gh api "$api/git/ref/tags/$tag" --jq '.object.sha' 2>/dev/null); then
+            type=$(gh api "$api/git/ref/tags/$tag" --jq '.object.type')
+
+            # Resolve annotated tags.
+            while [[ "$type" == "tag" ]]; do
+              object=$(gh api "$api/git/tags/$published")
+              type=$(jq -r '.object.type' <<< "$object")
+              published=$(jq -r '.object.sha' <<< "$object")
+            done
+
+            if [[ "$type" == "commit" ]]; then
+              if [[ "$published" != "$GITHUB_SHA" ]] &&
+                 git merge-base --is-ancestor "$GITHUB_SHA" "$published"; then
+                echo "A newer revision has already been published."
+                exit 0
+              fi
+            fi
+          fi
+
+          # Check again before publishing.
+          remote_main=$(git ls-remote origin refs/heads/main | awk 'NR==1 {print $1}')
+
+          if [[ "$remote_main" != "$GITHUB_SHA" ]]; then
+            echo "Main changed during compilation. Skipping publication."
+            exit 0
+          fi
+
+          # Create or update the GitHub release.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$pdf" --clobber
+            gh release edit "$tag" \
+              --title "Relatório" \
+              --notes "Relatório compilado automaticamente a partir do commit $GITHUB_SHA."
+          else
+            gh release create "$tag" "$pdf" \
+              --target "$GITHUB_SHA" \
+              --title "Relatório" \
+              --notes "Relatório compilado automaticamente a partir do commit $GITHUB_SHA."
+          fi
+
+          # Create or update the preview Git tag through the API.
+          if gh api "$api/git/ref/tags/$tag" >/dev/null 2>&1; then
+            gh api --method PATCH "$api/git/refs/tags/$tag" \
+              -f sha="$GITHUB_SHA" \
+              -F force=true >/dev/null
+          else
+            gh api --method POST "$api/git/refs" \
+              -f ref="refs/tags/$tag" \
+              -f sha="$GITHUB_SHA" >/dev/null
+          fi
+
+          echo "Successfully published $pdf from $GITHUB_SHA"
